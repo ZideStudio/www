@@ -3,18 +3,16 @@
 import { Input } from '@components/Input';
 import type { SelectOption } from '@components/Select';
 import { Select } from '@components/Select';
+import type { ProjectFilter } from '@models/project.model';
 import { ProjectStatus, ProjectTarget, ProjectType } from '@models/project.model';
 import { useTranslations } from 'next-intl';
 
 type ProjectFiltersProps = {
-  setNameAction: (e: string) => void;
-  setTargetAction: (e: string) => void;
-  setStatusAction: (e: string) => void;
-  setTypeAction: (e: string) => void;
-  setSortAction: (e: string) => void;
+  filters: ProjectFilter;
+  setFiltersAction: (changes: Partial<ProjectFilter>) => void;
 };
 
-export const ProjectFilters = ({ setNameAction, setTargetAction, setStatusAction, setTypeAction, setSortAction }: ProjectFiltersProps) => {
+export const ProjectFilters = ({ filters, setFiltersAction }: ProjectFiltersProps) => {
   const t = useTranslations('projects');
 
   const targetOptions: SelectOption[] = [
@@ -109,13 +107,13 @@ export const ProjectFilters = ({ setNameAction, setTargetAction, setStatusAction
   ];
 
   return (
-    <div className="border-text/10 my-5 flex flex-col justify-between space-y-5 rounded border p-3 lg:flex-row lg:space-y-0">
-      <Input placeholder="Search projects..." icon="search" className="w-full lg:w-1/3" onChange={setNameAction} />
-      <div className="flex flex-col items-center space-y-2 align-middle lg:flex-row lg:space-y-0 lg:space-x-3">
-        <Select options={targetOptions} setOption={setTargetAction} />
-        <Select options={statusOptions} setOption={setStatusAction} />
-        <Select options={typeOptions} setOption={setTypeAction} />
-        <Select options={sortOptions} setOption={setSortAction} />
+    <div className="border-text/10 my-5 flex flex-col justify-between space-y-5 rounded border p-3 xl:flex-row xl:space-y-0">
+      <Input placeholder={t('filters.search')} icon="search" className="w-full xl:w-1/3" value={filters.name} onChange={(name) => setFiltersAction({ name })} />
+      <div className="flex flex-col items-center space-y-2 align-middle lg:flex-row lg:justify-center lg:space-y-0 lg:space-x-3">
+        <Select options={targetOptions} value={filters.target} setOption={(target) => setFiltersAction({ target })} />
+        <Select options={statusOptions} value={filters.status} setOption={(status) => setFiltersAction({ status })} />
+        <Select options={typeOptions} value={filters.type} setOption={(type) => setFiltersAction({ type })} />
+        <Select options={sortOptions} value={filters.sort} setOption={(sort) => setFiltersAction({ sort })} />
       </div>
     </div>
   );

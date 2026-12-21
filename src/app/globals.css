@@ -10,8 +10,11 @@ html:has(.home-snap) {
   scroll-snap-type: y mandatory;
 }
 
-:root {
-  --font-family: var(--font-space-grotesk), sans-serif;
+/* Icon size when no text utility is set */
+@layer base {
+  .pi {
+    font-size: 1rem;
+  }
 }
 
 body {
@@ -51,6 +54,39 @@ body {
   mask-position: 100% 100%;
   -webkit-mask-position: 100% 100%;
   animation: grid-sweep 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s forwards;
+}
+
+/* Entrance of first screen content, in CSS so that it never waits for JavaScript */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fade-up 0.6s ease-out backwards;
+  }
+}
+
+/* Dark halo following the shape of a logo, so that it stands out on any background */
+.logo-outline {
+  filter: drop-shadow(0 0 1px theme(colors.primary)) drop-shadow(0 0 1px theme(colors.primary)) drop-shadow(0 0 6px theme(colors.primary))
+    drop-shadow(0 0 14px theme(colors.primary));
+}
+
+/* Reduced motion: CSS animations, transitions and smooth scrolling are instant. MotionProvider handles the Motion animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Scroll Bar */

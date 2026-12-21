@@ -18,7 +18,7 @@ const ScrollToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scroll({ top: 0, behavior: 'smooth' });
+    window.scroll({ top: 0 });
   };
 
   return (

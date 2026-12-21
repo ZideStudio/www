@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/config';
 import { PageHeader } from '@components/PageHeader';
+import { Reveal } from '@components/Reveal';
 import { buildPageMetadata, SITE_URL } from '@utils/seo';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
@@ -38,8 +39,12 @@ export default function AboutPage({ params }: PageProps) {
         imagePath="/assets/background/about.jpg"
       />
       <div className="flex flex-col space-y-40">
-        <Presentation />
-        <Languages />
+        <Reveal immediate>
+          <Presentation />
+        </Reveal>
+        <Reveal once amount={0.1}>
+          <Languages />
+        </Reveal>
       </div>
     </div>
   );

@@ -77,7 +77,7 @@ export default async function Page({ params }: PageProps) {
         imagePath={getProjectBackgroundPath(project.slug)}
         logoPath={project.logo}
         color={getReadableColorOnDark(project.mainColor, tailwindColors.primary, tailwindColors.text)}
-        dimBackground
+        isProjectHeader
       />
       <div className="mt-3 flex flex-col space-y-10 px-3 md:flex-row md:justify-between md:space-y-0 md:px-10">
         <Blog project={project} page={projectPage} />

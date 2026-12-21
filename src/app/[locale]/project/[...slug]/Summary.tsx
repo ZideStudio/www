@@ -1,14 +1,13 @@
 'use client';
 
 import type { Locale } from '@/i18n/config';
-import { Link } from '@/i18n/routing';
 import { AvatarGroup } from '@components/AvatarGroup';
-import { Button } from '@components/Button';
 import type { Project } from '@models/project.model';
 import { ProjectStatus } from '@models/project.model';
 import { getFormattedDate } from '@utils/date';
 import { getDeprecationNote } from '@utils/project';
 import { useLocale, useTranslations } from 'next-intl';
+import { ProjectActions } from './ProjectActions';
 
 type SummaryProps = {
   project: Project;
@@ -82,29 +81,7 @@ export const Summary = ({ project }: SummaryProps) => {
           </tr>
         </tbody>
       </table>
-      {project.link?.customInstallButton && (
-        // eslint-disable-next-line react/no-danger
-        <div className="flex w-full justify-center" dangerouslySetInnerHTML={{ __html: project.link.customInstallButton }} />
-      )}
-      {project.link?.install && (
-        <Button href={project.link?.install} target="_blank" icon="download" className="w-full" primary>
-          {t('install')}
-        </Button>
-      )}
-      {project.link?.website && (
-        <Button href={project.link?.website} target="_blank" icon="arrow-up-right" className="w-full" primary>
-          {t('open-website')}
-        </Button>
-      )}
-      {project.link?.github && (
-        <Link href={project.link?.github} target="_blank" className="flex flex-row items-center justify-center space-x-3">
-          <i className="pi pi-github text-lg" />
-          <div className="flex flex-row items-center justify-center space-x-2">
-            <p>{t('view-source')}</p>
-            <i className="pi pi-arrow-up-right text-xs" />
-          </div>
-        </Link>
-      )}
+      <ProjectActions project={project} className="hidden space-y-6 md:block" />
 
       <div>
         <h3 className="mb-4 text-lg font-semibold">{t('key-features')}</h3>

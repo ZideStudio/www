@@ -7,6 +7,7 @@ import { ROLES } from '@constants/roles.data';
 import type { MemberFeedback } from '@models/member.model';
 import type { Project } from '@models/project.model';
 import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
 import { useId } from 'react';
 
 const MAX_ROLES = 3;
@@ -48,10 +49,12 @@ export const TeamCard = ({ feedback, projects }: TeamCardProps) => {
         rel="noopener noreferrer"
         className={`relative block min-h-56 w-full flex-1 overflow-hidden rounded-t-xl ${member.socialUrl ? 'cursor-pointer' : ''}`}
       >
-        <img
+        <Image
           src={member.pictureUrl}
           alt={member.name}
-          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-110"
+          fill
+          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-center transition-transform duration-300 group-hover:scale-110"
         />
         <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-2">
           {roles.map((role) => (

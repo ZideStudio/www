@@ -6,9 +6,9 @@ export const Presentation = () => {
   const t = useTranslations('about.presentation');
 
   return (
-    <div className="flex flex-row items-center justify-around px-10 lg:px-20">
+    <div className="flex flex-row items-center justify-around gap-12 px-10 lg:px-20">
       <div
-        className="border-activeprimary hidden h-52 w-52 rounded-lg border-5 bg-cover bg-center lg:block xl:h-96 xl:w-96"
+        className="border-activeprimary hidden h-52 w-52 shrink-0 rounded-lg border-5 bg-cover bg-center lg:block xl:h-96 xl:w-96"
         style={{ backgroundImage: "url('/assets/logo/zide_square.png')" }}
       />
       <div className="flex max-w-2xl flex-col space-y-3">

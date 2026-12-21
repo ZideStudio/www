@@ -1,29 +1,22 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export const ScrollBar = () => {
-  const [scrollPercent, setScrollPercent] = useState(0);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const percent = (scrollTop / docHeight) * 100;
-      setScrollPercent(Math.min(percent, 98));
+      const percent = Math.min((window.scrollY / docHeight) * 100, 98);
+
+      barRef.current?.style.setProperty('top', `${percent}%`);
+      barRef.current?.style.setProperty('--p', `${percent * 100}%`);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  return (
-    <div
-      className="scroll-bar z-10"
-      style={{
-        top: `${scrollPercent}%`,
-        ['--p' as string]: `${scrollPercent * 100}%` as string,
-      }}
-    />
-  );
+  return <div ref={barRef} className="scroll-bar z-10" />;
 };

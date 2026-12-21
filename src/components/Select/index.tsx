@@ -8,12 +8,13 @@ export type SelectOption = Option & {
 
 type SelectProps = {
   options: SelectOption[];
+  value: string;
   setOption: (value: string) => void;
 };
 
-export const Select = ({ options, setOption }: SelectProps) => {
+export const Select = ({ options, value, setOption }: SelectProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [currentOption, setCurrentOption] = useState<SelectOption>(options.find((option) => option.disabled !== true) ?? options[0]);
+  const currentOption = options.find((option) => option.value === value) ?? options[0];
 
   const handleOptionSelect = (option: SelectOption) => {
     if (option.disabled) {
@@ -21,7 +22,6 @@ export const Select = ({ options, setOption }: SelectProps) => {
       return;
     }
 
-    setCurrentOption(option);
     setOption(option.value);
     setIsOpen(false);
   };

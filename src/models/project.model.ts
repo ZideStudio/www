@@ -25,6 +25,8 @@ export type Project = {
   target: ProjectTarget;
   type: ProjectType;
   isOpenSource: boolean;
+  /** Keeps the project on the site but out of search engines. */
+  noIndex?: boolean;
   logo?: string;
   iconLogo?: string;
   link?: {
@@ -38,6 +40,14 @@ export type Project = {
 };
 
 export type ProjectPartial = Omit<Project, 'content' | 'releaseDate' | 'link'>;
+
+export type ProjectFilter = {
+  name: string;
+  target: string;
+  status: string;
+  type: string;
+  sort: string;
+};
 
 export enum ProjectType {
   WEBSITE = 'WEBSITE',

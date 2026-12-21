@@ -6,13 +6,14 @@ import { createSlug } from '@/utils/slug';
 import { ClickableImage } from '@components/ClickableImage';
 import { CodeBlock } from '@components/CodeBlock';
 import { ImageModal } from '@components/ImageModal';
-import { PROJECTS } from '@constants/projects.data';
+import { StatusTag } from '@components/StatusTag';
 import type { PageContent, Project } from '@models/project.model';
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { BlogDetails } from './BlogDetails';
 import { DiscordBanner } from './DiscordBanner';
+import { ProjectActions } from './ProjectActions';
 import { ProjectNavigation } from './ProjectNavigation';
 
 type Page = {
@@ -125,6 +126,18 @@ export const Blog = ({ project, page }: BlogProps) => {
 
       {project.pages.length > 1 && <hr className="border-text/10 w-full" />}
 
+      {/* On larger screens, these are in the side column */}
+      <div className="flex flex-col space-y-4 md:hidden">
+        <div className="flex flex-row flex-wrap items-center gap-3">
+          <StatusTag status={project.status} />
+          <p className="text-text/60 flex items-center gap-2 text-sm">
+            <i className="pi pi-users" aria-hidden="true" />
+            {t(`projects.target.${project.target.toLowerCase()}`)}
+          </p>
+        </div>
+        <ProjectActions project={project} className="space-y-3" />
+      </div>
+
       {currentPage.content.map((content, index) => (
         // eslint-disable-next-line react/no-array-index-key
         <div key={index} className={`${content.type === 'discord' ? '' : 'article'} ${content.type === 'image' ? 'pb-4' : ''}`}>
@@ -154,7 +167,7 @@ export const Blog = ({ project, page }: BlogProps) => {
 
       <div className="flex flex-col space-y-5">
         <hr className="border-text/10 w-full" />
-        <ProjectNavigation currentProjectIndex={PROJECTS.findIndex((p) => p.slug === project.slug)} />
+        <ProjectNavigation slug={project.slug} />
         <BlogDetails project={project} />
       </div>
 

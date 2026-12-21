@@ -1,17 +1,16 @@
 // app/layout.tsx
 
 import { Footer } from '@components/Footer';
+import { MotionProvider } from '@components/MotionProvider';
 import Navbar from '@components/NavBar';
 import { ScrollBar } from '@components/ScrollBar';
 import ScrollToTop from '@components/ScrollToTop';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import { Bebas_Neue, Geist_Mono } from 'next/font/google';
+import { Bebas_Neue } from 'next/font/google';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import 'primeicons/primeicons.css';
-import { PrimeReactProvider } from 'primereact/api';
-import 'primereact/resources/themes/lara-light-cyan/theme.css';
 import { Toaster } from 'react-hot-toast';
 import defaultTailwindColors from 'tailwindcss/colors';
 import { tailwindColors } from '../../constants/tailwindColors';
@@ -24,11 +23,6 @@ const spaceGrotesk = localFont({
   variable: '--font-space-grotesk',
   weight: '300 700',
   display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
 });
 
 const bebasNeue = Bebas_Neue({
@@ -81,25 +75,25 @@ export default async function RootLayout({
         <meta name="google-site-verification" content="oSycr6s-tbcxcGBjTexUhsgH0NinsvxBXBhOokbBPRk" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7960999043141760" crossOrigin="anonymous" />
       </head>
-      <body className={`${spaceGrotesk.variable} ${geistMono.variable} ${bebasNeue.variable} antialiased`}>
-        <PrimeReactProvider>
-          <NextIntlClientProvider messages={messages} locale={locale}>
-            <Toaster
-              toastOptions={{
-                style: {
-                  border: '10px',
-                  background: tailwindColors.toast,
-                  color: defaultTailwindColors.white,
-                },
-              }}
-            />
+      <body className={`${spaceGrotesk.variable} ${bebasNeue.variable} antialiased`}>
+        <NextIntlClientProvider messages={messages} locale={locale}>
+          <Toaster
+            toastOptions={{
+              style: {
+                border: '10px',
+                background: tailwindColors.toast,
+                color: defaultTailwindColors.white,
+              },
+            }}
+          />
+          <MotionProvider>
             <ScrollBar />
             <Navbar />
             {children}
             <Footer />
             <ScrollToTop />
-          </NextIntlClientProvider>
-        </PrimeReactProvider>
+          </MotionProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

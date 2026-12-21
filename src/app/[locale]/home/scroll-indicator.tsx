@@ -13,7 +13,7 @@ export const ScrollIndicator = () => {
   const scrolled = useScroll(10);
 
   const scrollDown = () => {
-    document.getElementById(HOME_CONTENT_ID)?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(HOME_CONTENT_ID)?.scrollIntoView();
   };
 
   return (

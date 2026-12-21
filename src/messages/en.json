@@ -2,6 +2,7 @@
   "home": {
     "title": "Welcome to",
     "slogan": "Digital simplicity, greater efficiency",
+    "new_year": "Happy new year {year}!",
     "description": "Our volunteer team develops open-source applications that make life easier. Wanna join us?",
     "tag": "Passionate developers",
     "scroll_down": "Scroll down",
@@ -167,6 +168,7 @@
       "article_updated": "Updated on"
     },
     "filters": {
+      "search": "Search projects...",
       "all_targets": "All Targets",
       "all_status": "All Status",
       "all_types": "All Types",

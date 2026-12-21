@@ -6,9 +6,14 @@ import { Title } from '@components/Title';
 import { DISCORD_URL } from '@constants/discord';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 
 export const Footer = () => {
   const t = useTranslations('footer');
+  const [year, setYear] = useState<number>();
+
+  // Read after mount: the page is built once and may be served during a later year
+  useEffect(() => setYear(new Date().getFullYear()), []);
 
   return (
     <footer className="text-text border-text/10 mt-32 border-t">
@@ -86,7 +91,7 @@ export const Footer = () => {
       </div>
       <div className="border-text/10 mx-5 flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t py-4 text-sm md:mx-24">
         <div className="flex space-x-4">
-          <p className="text-start">© 2024-{new Date().getFullYear()} Zide.</p>
+          <p className="text-start">© 2024{year ? `-${year}` : ''} Zide.</p>
           <p className="text-start">All rights reserved.</p>
         </div>
         <div className="flex space-x-4">

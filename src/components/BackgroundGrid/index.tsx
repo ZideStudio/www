@@ -1,6 +1,6 @@
 'use client';
 import { tailwindColors } from '@constants/tailwindColors';
-import { type HTMLProps, useEffect, useState } from 'react';
+import { type HTMLProps, useEffect, useRef } from 'react';
 import defaultTailwindColors from 'tailwindcss/colors';
 
 const { activeprimary, activesecondary, gridfade } = tailwindColors;
@@ -21,17 +21,7 @@ const BackgroundGrid = ({
   strokeWidth = '5px',
   fade = true,
 }: Partial<BackgroundGridProps> & HTMLProps<HTMLDivElement>) => {
-  const [dynamicColor, setDynamicColor] = useState(defaultColor);
-  const [cursorPosition, setCursorPosition] = useState({ x: 50, y: 50 });
-  const [maskX, setMaskX] = useState(50);
-  const [maskY, setMaskY] = useState(50);
-
-  const svg = `
-    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' stroke='${dynamicColor}' stroke-width='${strokeWidth}' fill-opacity='0.4'>
-      <path d='M 0 0 L 200 200'/>
-      <path d='M 200 0 L 0 200'/>
-    </svg>
-  `;
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const svgStatic = `
     <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' stroke='${defaultTailwindColors.white}' stroke-width='${strokeWidth}' fill-opacity='0.4'>
@@ -47,52 +37,48 @@ const BackgroundGrid = ({
     </svg>
   `;
 
-  const svgDataUrl = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   const svgDataUrlSweep = `data:image/svg+xml;utf8,${encodeURIComponent(svgSweep)}`;
   const svgDataUrlStatic = `data:image/svg+xml;utf8,${encodeURIComponent(svgStatic)}`;
 
+  // The cursor drives CSS variables directly, so that moving the mouse does not re-render the grid
   useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      const xRatio = event.clientX / window.innerWidth;
-      const yRatio = event.clientY / window.innerHeight;
+    let frame = 0;
 
-      setCursorPosition({
-        x: event.clientX,
-        y: event.clientY,
+    const handleMouseMove = ({ clientX, clientY }: MouseEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const xRatio = clientX / window.innerWidth;
+        const yRatio = clientY / window.innerHeight;
+
+        gridRef.current?.style.setProperty('--mask-x', `${xRatio * 100}%`);
+        gridRef.current?.style.setProperty('--mask-y', `${yRatio * 100}%`);
+        gridRef.current?.style.setProperty('--grid-color', `rgb(${Math.round(255 * xRatio)}, ${Math.round(255 * yRatio)}, 180)`);
       });
-
-      const red = Math.round(255 * xRatio);
-      const green = Math.round(255 * yRatio);
-      const blue = 180;
-
-      setDynamicColor(`rgb(${red}, ${green}, ${blue})`);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
-  useEffect(() => {
-    setMaskX((cursorPosition.x / window.innerWidth) * 100);
-    setMaskY((cursorPosition.y / window.innerHeight) * 100);
-  });
+  const fadeMask = fade ? `radial-gradient(circle at var(--mask-x, 50px) var(--mask-y, 50px), ${defaultTailwindColors.white}, transparent 70%)` : undefined;
 
   return (
     <div style={{ zIndex: 0 }}>
       {interactible ? (
         <>
           <div
+            ref={gridRef}
             className="pointer-events-none absolute inset-0 h-full"
-            style={{
-              backgroundImage: `url("${svgDataUrl}")`,
-              backgroundRepeat: 'repeat',
-              backgroundSize: cellSize,
-              maskImage: fade ? `radial-gradient(circle at ${maskX}% ${maskY}%, ${defaultTailwindColors.white}, transparent 70%)` : undefined,
-              WebkitMaskImage: fade ? `radial-gradient(circle at ${maskX}% ${maskY}%, ${defaultTailwindColors.white}, transparent 70%)` : undefined,
-            }}
-          />
+            style={{ '--grid-color': defaultColor, maskImage: fadeMask, WebkitMaskImage: fadeMask } as React.CSSProperties}
+          >
+            <div
+              className="h-full bg-(color:--grid-color)"
+              style={{ maskImage: `url("${svgDataUrlStatic}")`, WebkitMaskImage: `url("${svgDataUrlStatic}")`, maskSize: cellSize, WebkitMaskSize: cellSize }}
+            />
+          </div>
           <div
             className="grid-sweep pointer-events-none absolute inset-0 h-full"
             style={{

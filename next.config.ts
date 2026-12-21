@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   output: 'standalone',
   trailingSlash: false,
+  images: {
+    remotePatterns: [{ protocol: 'https', hostname: 'avatars.githubusercontent.com' }],
+  },
   experimental: {
     optimizePackageImports: ['next-intl'],
   },

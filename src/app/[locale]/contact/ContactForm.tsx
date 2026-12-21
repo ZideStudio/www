@@ -95,7 +95,7 @@ export default function ContactForm() {
   }
 
   return (
-    <div className="container mx-auto px-4 pt-16">
+    <div className="fade-up container mx-auto px-4 pt-16">
       <div className="mx-auto max-w-2xl">
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-6">

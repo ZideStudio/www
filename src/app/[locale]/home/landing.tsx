@@ -4,14 +4,25 @@ import BackgroundGrid from '@components/BackgroundGrid';
 import { Button } from '@components/Button';
 import { Tag } from '@components/Tag';
 import { DISCORD_URL } from '@constants/discord';
+import { usePrefersReducedMotion } from '@hooks/usePrefersReducedMotion';
 import { motion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { useEffect, useState } from 'react';
 import { Typewriter } from 'react-simple-typewriter';
 import { ScrollIndicator } from './scroll-indicator';
 
 export const Landing = () => {
   const t = useTranslations('home');
+  const [newYear, setNewYear] = useState<number>();
+  const reduceMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const now = new Date();
+    if (now.getMonth() === 0) {
+      setNewYear(now.getFullYear());
+    }
+  }, []);
 
   return (
     <>
@@ -29,22 +40,26 @@ export const Landing = () => {
             <span className="hidden text-2xl font-semibold text-gray-400 md:block">
               {t('projects.developing')}{' '}
               <span className="text-text">
-                <Typewriter
-                  words={[
-                    t('projects.webapps'),
-                    t('projects.softwares'),
-                    t('projects.cli'),
-                    t('projects.extensions'),
-                    t('projects.games'),
-                    t('projects.projects'),
-                  ]}
-                  loop={0}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={100}
-                  deleteSpeed={80}
-                  delaySpeed={3000}
-                />
+                {reduceMotion ? (
+                  t('projects.projects')
+                ) : (
+                  <Typewriter
+                    words={[
+                      t('projects.webapps'),
+                      t('projects.softwares'),
+                      t('projects.cli'),
+                      t('projects.extensions'),
+                      t('projects.games'),
+                      t('projects.projects'),
+                    ]}
+                    loop={0}
+                    cursor
+                    cursorStyle="|"
+                    typeSpeed={100}
+                    deleteSpeed={80}
+                    delaySpeed={3000}
+                  />
+                )}
               </span>
             </span>
             <p className="max-w-xl text-sm font-semibold text-gray-400 md:text-lg">{t('description')}</p>
@@ -106,7 +121,7 @@ export const Landing = () => {
               {t('slogan')}
             </motion.h2>
 
-            {new Date().getMonth() === 0 && (
+            {newYear && (
               <motion.p
                 className="mt-4 text-center text-xl font-semibold text-yellow-200 shadow-black drop-shadow-lg"
                 initial={{ opacity: 0, y: 20 }}
@@ -117,7 +132,7 @@ export const Landing = () => {
                   ease: 'easeOut',
                 }}
               >
-                Happy new year {new Date().getFullYear()}!
+                {t('new_year', { year: newYear })}
               </motion.p>
             )}
           </div>

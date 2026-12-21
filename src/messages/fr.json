@@ -2,6 +2,7 @@
   "home": {
     "title": "Bienvenue sur",
     "slogan": "Simplicité digitale, efficacité totale",
+    "new_year": "Bonne année {year} !",
     "description": "Notre équipe de volontaires développe des applications open-source qui facilitent la vie. Envie de nous rejoindre ?",
     "tag": "Développeurs passionnés",
     "scroll_down": "Faire défiler vers le bas",
@@ -167,6 +168,7 @@
       "article_updated": "Mis à jour le"
     },
     "filters": {
+      "search": "Rechercher un projet...",
       "all_targets": "Toutes cibles",
       "all_status": "Tous statuts",
       "all_types": "Tous types",

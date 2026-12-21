@@ -60,7 +60,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/background.png',
+          contentEn: '/assets/projects/gruvalt/background.webp',
           altEn: 'First room of the game, on floor -13',
           altFr: 'Première salle du jeu à l’étage -13',
         },
@@ -100,7 +100,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/block.png',
+          contentEn: '/assets/projects/gruvalt/block.webp',
           altEn: 'The stone block in the middle of the room',
           altFr: 'Le bloc de pierre au centre de la salle',
         },
@@ -111,7 +111,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/broken-block.png',
+          contentEn: '/assets/projects/gruvalt/broken-block.webp',
           altEn: 'A broken block, with nuggets on the ground',
           altFr: 'Un bloc cassé, des pépites au sol',
         },
@@ -124,7 +124,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/collector.png',
+          contentEn: '/assets/projects/gruvalt/collector.webp',
           altEn: 'A nugget thrown into the collector',
           altFr: 'Une pépite jetée dans le collecteur',
         },
@@ -136,7 +136,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/upgrade-terminal.png',
+          contentEn: '/assets/projects/gruvalt/upgrade-terminal.webp',
           altEn: 'The upgrade terminal',
           altFr: 'Le terminal des améliorations',
         },
@@ -154,7 +154,7 @@ export const gruvaltProject: Project = {
         },
         {
           type: 'image',
-          contentEn: '/assets/projects/gruvalt/elevator.png',
+          contentEn: '/assets/projects/gruvalt/elevator.webp',
           altEn: 'The elevator',
           altFr: 'L’ascenseur',
         },

@@ -10,11 +10,11 @@ type PageHeaderProps = {
   imagePath: string;
   logoPath?: string;
   color?: string;
-  dimBackground?: boolean;
+  isProjectHeader?: boolean;
   tag?: string;
 };
 
-export const PageHeader = ({ title, descriptionEn, descriptionFr, imagePath, logoPath, color, dimBackground, tag }: PageHeaderProps) => {
+export const PageHeader = ({ title, descriptionEn, descriptionFr, imagePath, logoPath, color, isProjectHeader, tag }: PageHeaderProps) => {
   const currentLocale = useLocale() as Locale;
   const description = currentLocale === 'fr' ? descriptionFr : descriptionEn;
 
@@ -22,18 +22,19 @@ export const PageHeader = ({ title, descriptionEn, descriptionFr, imagePath, log
     <section className="relative min-h-36 w-full md:min-h-48">
       {/* Clip the blurred layer so it doesn't bleed into the transparent navbar above */}
       <div className="absolute inset-0 overflow-hidden">
-        <div
-          className={`absolute -inset-2 bg-cover bg-center bg-no-repeat ${dimBackground ? 'blur-xs' : 'bg-fixed blur-[2px]'}`}
-          style={{ backgroundImage: `url('${imagePath}')` }}
-        />
+        {isProjectHeader ? (
+          <div className="absolute -inset-2 blur-xs">
+            <Image src={imagePath} alt="" fill priority sizes="100vw" className="object-cover" />
+          </div>
+        ) : (
+          <div className="absolute -inset-2 bg-cover bg-fixed bg-center bg-no-repeat blur-[2px]" style={{ backgroundImage: `url('${imagePath}')` }} />
+        )}
       </div>
-
-      {dimBackground && <div className="bg-primary/60 absolute inset-0" />}
 
       <div className="to-primary absolute inset-0 -bottom-2 bg-gradient-to-b from-transparent" />
 
       <div
-        className="text-text relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-4 py-3 text-center md:py-6"
+        className="fade-up text-text relative z-10 flex h-full min-h-[inherit] flex-col items-center justify-center px-4 py-3 text-center md:py-6"
         style={color ? ({ '--header-color': color } as React.CSSProperties) : undefined}
       >
         {tag && <Tag>{tag}</Tag>}
@@ -45,7 +46,7 @@ export const PageHeader = ({ title, descriptionEn, descriptionFr, imagePath, log
             width={384}
             height={96}
             priority
-            className="mb-2 h-12 w-auto max-w-full object-contain drop-shadow-lg md:mb-4"
+            className="logo-outline mb-2 h-12 w-auto max-w-full object-contain md:mb-4"
           />
         )}
         <h1
