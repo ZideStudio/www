@@ -53,7 +53,7 @@ export const TeamCard = ({ feedback, projects }: TeamCardProps) => {
           alt={member.name}
           className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-110"
         />
-        <div className="absolute top-3 right-3 flex max-w-[calc(100%-1.5rem)] flex-col items-end gap-2">
+        <div className="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] flex-col items-start gap-2">
           {roles.map((role) => (
             <Tag key={role} plain={TagPlainType.DARK} className="max-w-full font-semibold backdrop-blur-md">
               {role}
