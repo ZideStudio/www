@@ -14,7 +14,7 @@ export function Logo() {
   const expanded = useHomeContentReached();
 
   return (
-    <Link href="/" className="group flex min-w-2xs items-center space-x-3">
+    <Link href="/" className="group flex items-center space-x-3 lg:flex-1 xl:min-w-2xs xl:flex-none">
       <span className="relative aspect-[1711/1000] h-10 sm:h-12">
         {/* Z icon, scaled and offset so its Z overlaps the complete logo's Z exactly */}
         <motion.span className="absolute inset-0" initial={false} animate={{ opacity: expanded ? 0 : 1 }} transition={LOGO_TRANSITION}>

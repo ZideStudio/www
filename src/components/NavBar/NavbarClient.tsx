@@ -28,7 +28,7 @@ export function NavbarClient({ navLinks, languageSelector }: NavbarClientProps) 
           <Logo />
           <DesktopNav navLinks={navLinks} />
 
-          <div className="relative hidden min-w-2xs items-center justify-center space-x-6 align-middle lg:flex">
+          <div className="relative hidden items-center justify-end space-x-6 align-middle lg:flex lg:flex-1 xl:min-w-2xs xl:flex-none xl:justify-center">
             {languageSelector}
             <SocialLinks />
           </div>

@@ -20,7 +20,7 @@ export function DesktopNav({ navLinks }: DesktopNavProps) {
           <div key={label} className="group relative" data-nav-link data-href={href}>
             <LinkComponent
               href={href}
-              className={`nav-link relative flex items-center rounded-md px-4 py-2 font-semibold transition-colors ${
+              className={`nav-link relative flex items-center rounded-md px-4 py-2 font-semibold whitespace-nowrap transition-colors ${
                 active ? 'text-activesecondary' : 'text-text hover:text-activesecondary'
               }`}
             >
