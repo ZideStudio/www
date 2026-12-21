@@ -38,12 +38,12 @@ export const Summary = ({ project }: SummaryProps) => {
   const deprecationNote = getDeprecationNote(project, locale);
 
   return (
-    <div className="text-text border-text/10 border-border bg-background sticky top-24 h-max space-y-6 rounded-xl border p-6 shadow-sm">
+    <div className="text-text border-text/10 border-border bg-background sticky top-24 h-max space-y-6 rounded-xl border p-6 shadow-sm md:p-3 lg:p-6">
       <table className="border-text/10 w-full overflow-hidden rounded-xl border text-left">
         <tbody className="divide-text/10 divide-y">
           {project.status === ProjectStatus.DEPRECATED && (
             <tr>
-              <td colSpan={2} className="px-4 py-3">
+              <td colSpan={2} className="px-4 py-3 md:px-2 lg:px-4">
                 <div className="flex flex-row items-center space-x-2 font-medium">
                   <i className="pi pi-exclamation-triangle text-warning" aria-hidden="true" />
                   <p>{t('summary.deprecated')}</p>
@@ -53,30 +53,30 @@ export const Summary = ({ project }: SummaryProps) => {
             </tr>
           )}
           <tr>
-            <td className="px-4 py-3 font-medium">{t('summary.project')}</td>
-            <td className="text-muted-foreground px-4 py-3">{project.title}</td>
+            <td className="px-4 py-3 font-medium md:px-2 lg:px-4">{t('summary.project')}</td>
+            <td className="text-muted-foreground px-4 py-3 md:px-2 lg:px-4">{project.title}</td>
           </tr>
           {releaseDate && (
             <tr>
-              <td className="px-4 py-3 font-medium">{t('summary.released')}</td>
-              <td className="text-muted-foreground px-4 py-3">{releaseDate}</td>
+              <td className="px-4 py-3 font-medium md:px-2 lg:px-4">{t('summary.released')}</td>
+              <td className="text-muted-foreground px-4 py-3 md:px-2 lg:px-4">{releaseDate}</td>
             </tr>
           )}
           {project.releaseDate.planned && (
             <tr>
-              <td className="px-4 py-3 font-medium">{t('summary.planned')}</td>
-              <td className="text-muted-foreground px-4 py-3">
+              <td className="px-4 py-3 font-medium md:px-2 lg:px-4">{t('summary.planned')}</td>
+              <td className="text-muted-foreground px-4 py-3 md:px-2 lg:px-4">
                 {t(project.releaseDate.plannedYearOnly ? 'summary.planned_for_month' : 'summary.planned_for')} {plannedDate}
               </td>
             </tr>
           )}
           <tr>
-            <td className="px-4 py-3 font-medium">{t('summary.target')}</td>
-            <td className="text-muted-foreground px-4 py-3">{t(`target.${project.target.toLowerCase()}`)}</td>
+            <td className="px-4 py-3 font-medium md:px-2 lg:px-4">{t('summary.target')}</td>
+            <td className="text-muted-foreground px-4 py-3 md:px-2 lg:px-4">{t(`target.${project.target.toLowerCase()}`)}</td>
           </tr>
           <tr>
-            <td className="px-4 py-3 font-medium">{t('contributors')}</td>
-            <td className="text-muted-foreground px-4 py-3">
+            <td className="px-4 py-3 font-medium md:px-2 lg:px-4">{t('contributors')}</td>
+            <td className="text-muted-foreground px-4 py-3 md:px-2 lg:px-4">
               <AvatarGroup members={project.contributors} tooltipPosition="top" size="small" />
             </td>
           </tr>

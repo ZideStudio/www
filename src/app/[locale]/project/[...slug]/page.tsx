@@ -69,7 +69,7 @@ export default async function Page({ params }: PageProps) {
       />
       <div className="mt-3 flex flex-col space-y-10 px-3 md:flex-row md:justify-between md:space-y-0 md:px-10">
         <Blog project={project} page={projectPage} />
-        <div className="relative flex flex-col space-y-3 md:w-xl md:max-w-xl">
+        <div className="relative flex flex-col space-y-3 md:w-60 md:shrink-0 lg:w-[clamp(20.75rem,12vw+13rem,27rem)]">
           <Summary project={project} />
         </div>
       </div>

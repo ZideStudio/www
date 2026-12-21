@@ -101,32 +101,33 @@ export const Blog = ({ project, page }: BlogProps) => {
   const currentPage = page ? (pages.find(({ id }) => id === page) ?? pages[0]) : pages[0];
 
   return (
-    <div className={`flex flex-col space-y-14 px-3 md:w-8/10 md:px-10 xl:px-32 ${project.pages.length < 2 ? 'mt-15' : ''}`}>
-      <Link href="/projects" className={`text-text/50 hover:text-text/75 ${project.pages.length > 1 ? 'mb-7' : ''} flex w-max flex-row items-center space-x-3`}>
-        <i className="pi pi-arrow-left" />
-        <p>{t('projects.back')}</p>
-      </Link>
+    <div className={`flex min-w-0 flex-col space-y-8 px-3 md:flex-1 md:px-6 xl:px-20 ${project.pages.length < 2 ? 'mt-15' : ''}`}>
+      <div className="flex flex-row flex-wrap items-center justify-between gap-3">
+        <Link href="/projects" className="text-text/50 hover:text-text/75 flex w-max flex-row items-center space-x-3">
+          <i className="pi pi-arrow-left" />
+          <p>{t('projects.back')}</p>
+        </Link>
 
-      {project.pages.length > 1 && (
-        <>
-          <nav className="border-text/15 mx-auto mb-7 flex w-full flex-col justify-center space-x-4 rounded-3xl border p-2 text-lg font-semibold lg:w-max lg:flex-row lg:rounded-full lg:p-1.5">
+        {project.pages.length > 1 && (
+          <nav className="border-text/15 flex w-max max-w-full flex-row flex-wrap justify-center gap-1 rounded-3xl border p-1 text-sm font-semibold">
             {pages.map((page) => (
               <Link
                 key={page.title}
                 href={`/project/${project.slug}/${page.id}`}
-                className={`text-text/75 hover:text-text w-full rounded-3xl px-5 py-1 text-center lg:w-auto lg:rounded-full ${currentPage.title === page.title ? 'bg-text/10' : ''}`}
+                className={`text-text/75 hover:text-text rounded-full px-3 py-1 text-center md:px-4 ${currentPage.title === page.title ? 'bg-text/10' : ''}`}
               >
                 {page.title}
               </Link>
             ))}
           </nav>
-          <hr className="border-text/10 w-full" />
-        </>
-      )}
+        )}
+      </div>
+
+      {project.pages.length > 1 && <hr className="border-text/10 w-full" />}
 
       {currentPage.content.map((content, index) => (
         // eslint-disable-next-line react/no-array-index-key
-        <div key={index} className={content.type === 'discord' ? undefined : 'article'}>
+        <div key={index} className={`${content.type === 'discord' ? '' : 'article'} ${content.type === 'image' ? 'pb-4' : ''}`}>
           {content.type === 'discord' && <DiscordBanner description={content.content} url={content.url} iconSrc={project.iconLogo} />}
           {content.type === 'title' && (
             <div
