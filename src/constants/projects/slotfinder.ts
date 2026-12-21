@@ -9,7 +9,6 @@ export const slotFinderProject: Project = {
   descriptionEn: 'No more endless discussions to find a date: let us suggest the best times that suit everyone.',
   descriptionFr: 'Fini les discussions interminables pour trouver une date: laissez-nous vous proposer les meilleurs créneaux communs.',
   releaseDate: {
-    planned: new Date('2027-12-01'),
     articlePublished: new Date('2025-10-18'),
     articleUpdated: new Date('2025-11-18'),
   },
