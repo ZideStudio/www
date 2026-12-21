@@ -4,7 +4,9 @@ FROM node:22-alpine3.21 AS builder
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm install --ignore-scripts
+ENV npm_config_fetch_retries=5
+# Second attempt: npm does not retry a download cut mid-transfer
+RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts || npm ci --ignore-scripts
 
 COPY . .
 RUN npm run build
