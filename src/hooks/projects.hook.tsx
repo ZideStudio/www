@@ -16,7 +16,7 @@ type UseProjectsProps = {
 };
 
 export const useProjects = ({ filters }: UseProjectsProps) => {
-  let projects = PROJECTS;
+  let projects = [...PROJECTS];
 
   // filtering
   const { name, target, status, type } = filters;

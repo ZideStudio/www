@@ -13,6 +13,7 @@ export type Project = {
   releaseDate: {
     date?: Date;
     planned?: Date;
+    plannedYearOnly?: boolean;
     articlePublished: Date;
     articleUpdated?: Date;
   };
@@ -23,6 +24,7 @@ export type Project = {
   type: ProjectType;
   isOpenSource: boolean;
   logo?: string;
+  iconLogo?: string;
   link?: {
     github?: string;
     website?: string;
@@ -40,6 +42,7 @@ export enum ProjectType {
   SOFTWARE = 'SOFTWARE',
   CLI = 'CLI_TOOL',
   EXTENSION = 'EXTENSION',
+  VIDEO_GAME = 'VIDEO_GAME',
 }
 
 export enum ProjectStatus {
@@ -62,10 +65,11 @@ export type ProjectPage = {
 };
 
 export type PageContent = {
-  type: 'paragraph' | 'title' | 'image' | 'code';
+  type: 'paragraph' | 'title' | 'image' | 'code' | 'discord';
   contentEn: string;
   contentFr?: string;
   altEn?: string;
   altFr?: string;
   codeLanguage?: string;
+  url?: string;
 };

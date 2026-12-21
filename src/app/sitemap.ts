@@ -12,10 +12,10 @@ type SitemapPage = {
 };
 
 const PAGES: SitemapPage[] = [
-  { path: '', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 1 },
+  { path: '', lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 1 },
   { path: '/about', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/team', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/projects', lastModified: '2026-10-19', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/projects', lastModified: '2026-12-13', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/contact', lastModified: '2025-11-21', changeFrequency: 'monthly', priority: 0.9 },
   ...PROJECTS.map((project) => ({
     path: `/project/${project.slug}`,

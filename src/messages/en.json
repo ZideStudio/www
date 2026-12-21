@@ -14,11 +14,13 @@
       "cli": "CLI tools",
       "softwares": "softwares",
       "extensions": "extensions",
+      "games": "video games",
       "projects": "your next idea?"
     },
     "banner": {
       "website": "website",
       "application": "application",
+      "video_game": "video game",
       "free_time": "free time",
       "volunteers": "volunteers",
       "simplicity": "simplicity",
@@ -90,7 +92,7 @@
       "tag": "About Us",
       "zide": "Zide is a collective of volunteers building useful products, designed to save you time and boost your everyday productivity.",
       "team": "The collective is open to everyone: developers or not, anyone who wants to help create products is welcome. Everyone contributes voluntarily, in their free time and at their own pace. Got a project idea or want to join us? Come and talk to us!",
-      "product": "We build simple, useful tools made with care: websites, software, CLI tools or extensions, with a single goal: making your everyday life easier.",
+      "product": "We build simple, useful tools made with care: websites, software, CLI tools, extensions or video games, with a single goal: making your everyday life easier.",
       "language": "The team communicates in French for now; we will open up internationally over time."
     },
     "languages": {
@@ -152,7 +154,8 @@
       "website": "Website",
       "software": "Software",
       "cli_tool": "CLI Tool",
-      "extension": "Extension"
+      "extension": "Extension",
+      "video_game": "Video Game"
     },
     "target": {
       "everyone": "General Public",
@@ -177,6 +180,10 @@
       "not_found": "No projects found",
       "not_found_details": "Try changing your filters"
     },
+    "discord": {
+      "title": "Join the Discord",
+      "join": "Join the Discord"
+    },
     "deprecated_modal": {
       "title": "Warning, this project is no longer maintained",
       "description": "This means the information may no longer be accurate, and the product may no longer be usable today. A deprecated product is an abandoned project, because better solutions are now available.",
@@ -195,13 +202,14 @@
       "websites": "Websites",
       "softwares": "Softwares",
       "cli_tools": "CLI Tools",
-      "extensions": "Extensions"
+      "extensions": "Extensions",
+      "video_games": "Video Games"
     },
     "contact": {
       "category": "Contact"
     },
     "discord": {
-      "title": "Join Discord Group",
+      "title": "Join Zide's Discord Group",
       "description": "Keep in touch with the latest updates and project announcements by joining our official Discord group. If you're a developer, take part in our technology watch or our projects.",
       "join": "Join Discord"
     },

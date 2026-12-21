@@ -45,6 +45,7 @@ export const Footer = () => {
             <li className="mt-2 text-start">{t('services.softwares')}</li>
             <li className="mt-2 text-start">{t('services.cli_tools')}</li>
             <li className="mt-2 text-start">{t('services.extensions')}</li>
+            <li className="mt-2 text-start">{t('services.video_games')}</li>
           </ul>
         </div>
         {/* Contact */}

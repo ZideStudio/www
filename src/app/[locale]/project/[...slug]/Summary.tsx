@@ -32,7 +32,7 @@ export const Summary = ({ project }: SummaryProps) => {
 
   let plannedDate: string | undefined;
   if (project.releaseDate.planned) {
-    plannedDate = getFormattedDate(project.releaseDate.planned, 'LL', locale);
+    plannedDate = getFormattedDate(project.releaseDate.planned, project.releaseDate.plannedYearOnly ? 'YYYY' : 'LL', locale);
   }
 
   const deprecationNote = getDeprecationNote(project, locale);
@@ -66,7 +66,7 @@ export const Summary = ({ project }: SummaryProps) => {
             <tr>
               <td className="px-4 py-3 font-medium">{t('summary.planned')}</td>
               <td className="text-muted-foreground px-4 py-3">
-                {t('summary.planned_for')} {plannedDate}
+                {t(project.releaseDate.plannedYearOnly ? 'summary.planned_for_month' : 'summary.planned_for')} {plannedDate}
               </td>
             </tr>
           )}

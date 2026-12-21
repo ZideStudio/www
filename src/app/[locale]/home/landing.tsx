@@ -30,7 +30,14 @@ export const Landing = () => {
               {t('projects.developing')}{' '}
               <span className="text-text">
                 <Typewriter
-                  words={[t('projects.webapps'), t('projects.softwares'), t('projects.cli'), t('projects.extensions'), t('projects.projects')]}
+                  words={[
+                    t('projects.webapps'),
+                    t('projects.softwares'),
+                    t('projects.cli'),
+                    t('projects.extensions'),
+                    t('projects.games'),
+                    t('projects.projects'),
+                  ]}
                   loop={0}
                   cursor
                   cursorStyle="|"

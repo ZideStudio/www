@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { BlogDetails } from './BlogDetails';
+import { DiscordBanner } from './DiscordBanner';
 import { ProjectNavigation } from './ProjectNavigation';
 
 type Page = {
@@ -20,7 +21,7 @@ type Page = {
   content: Content[];
 };
 
-type Content = Pick<PageContent, 'type' | 'codeLanguage'> & {
+type Content = Pick<PageContent, 'type' | 'codeLanguage' | 'url'> & {
   content: string;
   alt?: string;
 };
@@ -83,6 +84,7 @@ export const Blog = ({ project, page }: BlogProps) => {
           content,
           alt,
           codeLanguage: pageContent.codeLanguage,
+          url: pageContent.url,
         };
       }),
     };
@@ -124,7 +126,8 @@ export const Blog = ({ project, page }: BlogProps) => {
 
       {currentPage.content.map((content, index) => (
         // eslint-disable-next-line react/no-array-index-key
-        <div key={index} className="article">
+        <div key={index} className={content.type === 'discord' ? undefined : 'article'}>
+          {content.type === 'discord' && <DiscordBanner description={content.content} url={content.url} iconSrc={project.iconLogo} />}
           {content.type === 'title' && (
             <div
               id={createSlug(content.content)}

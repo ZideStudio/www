@@ -87,6 +87,9 @@ export const ProjectFilters = ({ setNameAction, setTargetAction, setStatusAction
         case ProjectType.EXTENSION:
           icon = 'expand';
           break;
+        case ProjectType.VIDEO_GAME:
+          icon = 'play';
+          break;
         default:
           break;
       }

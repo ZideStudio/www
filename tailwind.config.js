@@ -22,6 +22,7 @@ module.exports = {
         quote: '#323232',
         scrollbar: '#38BDF8',
         heading: 'hsl(196, 100%, 56%)',
+        discord: '#5865F2',
         gridfade: 'rgba(255, 255, 255, 0.03)',
       },
       fontFamily: {

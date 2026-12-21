@@ -14,11 +14,13 @@
       "cli": "des outils CLI",
       "softwares": "des logiciels",
       "extensions": "des extensions",
+      "games": "des jeux vidéo",
       "projects": "votre prochaine idée?"
     },
     "banner": {
       "website": "site web",
       "application": "application",
+      "video_game": "jeu vidéo",
       "free_time": "temps libre",
       "volunteers": "volontaires",
       "simplicity": "simplicité",
@@ -90,7 +92,7 @@
       "tag": "À propos de nous",
       "zide": "Zide est un collectif de volontaires qui conçoit des produits utiles, pensés pour vous faire gagner du temps et de la productivité au quotidien.",
       "team": "Le collectif est ouvert à tous : développeurs ou non, toute personne qui souhaite contribuer à la création de produits a sa place. Chacun participe bénévolement, sur son temps libre et à son rythme. Une idée de projet ou envie de nous rejoindre ? Venez en discuter avec nous !",
-      "product": "Nous concevons des outils simples, utiles et réalisés avec soin : sites web, logiciels, outils CLI ou extensions, avec un seul objectif, vous simplifier le quotidien.",
+      "product": "Nous concevons des outils simples, utiles et réalisés avec soin : sites web, logiciels, outils CLI, extensions ou jeux vidéo, avec un seul objectif, vous simplifier le quotidien.",
       "language": "L'équipe communique en français pour l'instant, une ouverture à l'international viendra avec le temps."
     },
     "languages": {
@@ -152,7 +154,8 @@
       "website": "Site web",
       "software": "Logiciel",
       "cli_tool": "Outil CLI",
-      "extension": "Extension"
+      "extension": "Extension",
+      "video_game": "Jeu Vidéo"
     },
     "target": {
       "everyone": "Grand public",
@@ -177,6 +180,10 @@
       "not_found": "Aucun projet trouvé",
       "not_found_details": "Essayez de changer vos filtres"
     },
+    "discord": {
+      "title": "Rejoignez le Discord",
+      "join": "Rejoindre le Discord"
+    },
     "deprecated_modal": {
       "title": "Attention, ce projet n'est plus maintenu",
       "description": "Cela signifie que les informations ne sont peut-être plus correctes, et que le produit n'est peut-être plus utilisable aujourd'hui. Un produit déprécié est un projet abandonné car il existe actuellement d'autres solutions plus adaptées.",
@@ -195,13 +202,14 @@
       "websites": "Sites web",
       "softwares": "Logiciels",
       "cli_tools": "Outils CLI",
-      "extensions": "Extensions"
+      "extensions": "Extensions",
+      "video_games": "Jeux vidéo"
     },
     "contact": {
       "category": "Contact"
     },
     "discord": {
-      "title": "Rejoindre le Groupe Discord",
+      "title": "Rejoindre le Groupe Discord de Zide",
       "description": "Restez informé des dernières mises à jour et annonces concernant nos projets en rejoignant notre groupe Discord officiel. Si vous êtes développeur, participez à notre veille technologique ou à nos projets.",
       "join": "Rejoindre le Discord"
     },
