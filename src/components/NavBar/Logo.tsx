@@ -1,7 +1,7 @@
+import { Link } from '@/i18n/routing';
 import { useHomeContentReached } from '@hooks/useHomeContentReached';
 import { motion } from 'motion/react';
 import Image from 'next/image';
-import Link from 'next/link';
 
 const LOGO_SIZES = '(min-width: 640px) 82px, 69px';
 const LOGO_TRANSITION = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as const;

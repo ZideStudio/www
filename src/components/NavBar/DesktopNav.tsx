@@ -1,6 +1,6 @@
+import { Link } from '@/i18n/routing';
 import { useActivePath } from '@hooks/useActivePath';
 import type { NavLink } from '@models/navlink.model';
-import Link from 'next/link';
 
 interface DesktopNavProps {
   navLinks: NavLink[];

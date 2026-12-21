@@ -12,3 +12,5 @@ export const localeFlags = {
   en: '🇺🇸',
   fr: '🇫🇷',
 } as const;
+
+export const PREFERRED_LOCALE_COOKIE = 'PREFERRED_LOCALE';

@@ -1,5 +1,6 @@
 import { locales } from '@/i18n/config';
 import { PROJECTS } from '@constants/projects.data';
+import { getProjectPageIds, isProjectIndexable } from '@utils/project';
 import { getLanguageAlternates, getLocalizedUrl } from '@utils/seo';
 import dayjs from 'dayjs';
 import type { MetadataRoute } from 'next';
@@ -17,12 +18,19 @@ const PAGES: SitemapPage[] = [
   { path: '/team', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/projects', lastModified: '2026-12-13', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/contact', lastModified: '2025-11-21', changeFrequency: 'monthly', priority: 0.9 },
-  ...PROJECTS.map((project) => ({
-    path: `/project/${project.slug}`,
-    lastModified: dayjs(project.releaseDate.articleUpdated ?? project.releaseDate.articlePublished).format('YYYY-MM-DD'),
-    changeFrequency: 'weekly' as const,
-    priority: 0.8,
-  })),
+  ...PROJECTS.filter(isProjectIndexable).flatMap((project) =>
+    [
+      '',
+      ...getProjectPageIds(project)
+        .slice(1)
+        .map((id) => `/${id}`),
+    ].map((page) => ({
+      path: `/project/${project.slug}${page}`,
+      lastModified: dayjs(project.releaseDate.articleUpdated ?? project.releaseDate.articlePublished).format('YYYY-MM-DD'),
+      changeFrequency: 'weekly' as const,
+      priority: page ? 0.7 : 0.8,
+    })),
+  ),
 ];
 
 // Every URL is listed once per locale, each one pointing to its translations (hreflang)

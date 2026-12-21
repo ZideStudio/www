@@ -1,7 +1,8 @@
+import { Link } from '@/i18n/routing';
 import { PROJECTS } from '@constants/projects.data';
 import { getProjectBackgroundPath } from '@utils/project';
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
+import Image from 'next/image';
 
 type ProjectNavigationProps = {
   currentProjectIndex: number;
@@ -24,8 +25,8 @@ export const ProjectNavigation = ({ currentProjectIndex }: ProjectNavigationProp
         className="bg-secondary/50 group hover:bg-secondary border-text/10 flex items-center justify-center gap-3 rounded-md border p-2 text-sm font-semibold transition-all duration-300 hover:scale-105 sm:w-1/2"
         href={`/project/${previousProject.slug}`}
       >
-        <div className="border-text/10 relative h-16 max-w-32 overflow-hidden rounded-md border">
-          <img src={getProjectBackgroundPath(previousProject.slug)} alt={previousProject.slug} className="h-full w-full object-cover" />
+        <div className="border-text/10 relative h-16 w-32 max-w-[40%] overflow-hidden rounded-md border">
+          <Image src={getProjectBackgroundPath(previousProject.slug)} alt={previousProject.title} fill sizes="128px" className="object-cover" />
         </div>
         <div className="min-w-0 flex-1 text-left">
           <div className="group-hover:text-activesecondary mb-1 text-xs transition-all">{t('previous')}</div>
@@ -43,8 +44,8 @@ export const ProjectNavigation = ({ currentProjectIndex }: ProjectNavigationProp
           <div className="group-hover:text-activesecondary mb-1 text-xs transition-all">{t('next')}</div>
           <div className="truncate text-sm font-medium text-ellipsis">{nextProject.title}</div>
         </div>
-        <div className="border-text/10 relative h-16 max-w-32 overflow-hidden rounded-md border">
-          <img src={getProjectBackgroundPath(nextProject.slug)} alt={nextProject.slug} className="h-full w-full object-cover" />
+        <div className="border-text/10 relative h-16 w-32 max-w-[40%] overflow-hidden rounded-md border">
+          <Image src={getProjectBackgroundPath(nextProject.slug)} alt={nextProject.title} fill sizes="128px" className="object-cover" />
         </div>
       </Link>
     </div>

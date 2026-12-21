@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config';
 import { Tag } from '@components/Tag';
 import { useLocale } from 'next-intl';
+import Image from 'next/image';
 
 type PageHeaderProps = {
   title: string;
@@ -36,7 +37,17 @@ export const PageHeader = ({ title, descriptionEn, descriptionFr, imagePath, log
         style={color ? ({ '--header-color': color } as React.CSSProperties) : undefined}
       >
         {tag && <Tag>{tag}</Tag>}
-        {logoPath && <img src={logoPath} alt="" aria-hidden="true" className="mb-2 h-12 w-auto max-w-full object-contain drop-shadow-lg md:mb-4" />}
+        {logoPath && (
+          <Image
+            src={logoPath}
+            alt=""
+            aria-hidden="true"
+            width={384}
+            height={96}
+            priority
+            className="mb-2 h-12 w-auto max-w-full object-contain drop-shadow-lg md:mb-4"
+          />
+        )}
         <h1
           className={
             logoPath

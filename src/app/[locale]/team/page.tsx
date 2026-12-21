@@ -3,7 +3,8 @@ import { PageHeader } from '@components/PageHeader';
 import { buildPageMetadata, SITE_URL } from '@utils/seo';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 import { Members } from './members';
 
 type PageProps = {
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   });
 }
 
-export default function TeamPage() {
+export default function TeamPage({ params }: PageProps) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('team');
 
   return (

@@ -1,6 +1,7 @@
 'use client';
 
 import type { Locale } from '@/i18n/config';
+import { Link } from '@/i18n/routing';
 import { createSlug } from '@/utils/slug';
 import { ClickableImage } from '@components/ClickableImage';
 import { CodeBlock } from '@components/CodeBlock';
@@ -8,7 +9,6 @@ import { ImageModal } from '@components/ImageModal';
 import { PROJECTS } from '@constants/projects.data';
 import type { PageContent, Project } from '@models/project.model';
 import { useLocale, useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { BlogDetails } from './BlogDetails';
@@ -110,10 +110,10 @@ export const Blog = ({ project, page }: BlogProps) => {
 
         {project.pages.length > 1 && (
           <nav className="border-text/15 flex w-max max-w-full flex-row flex-wrap justify-center gap-1 rounded-3xl border p-1 text-sm font-semibold">
-            {pages.map((page) => (
+            {pages.map((page, index) => (
               <Link
                 key={page.title}
-                href={`/project/${project.slug}/${page.id}`}
+                href={index === 0 ? `/project/${project.slug}` : `/project/${project.slug}/${page.id}`}
                 className={`text-text/75 hover:text-text rounded-full px-3 py-1 text-center md:px-4 ${currentPage.title === page.title ? 'bg-text/10' : ''}`}
               >
                 {page.title}

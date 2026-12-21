@@ -1,13 +1,13 @@
 'use client';
 
 import type { Locale } from '@/i18n/config';
+import { Link } from '@/i18n/routing';
 import { Button } from '@components/Button';
 import { Tag, TagPlainType } from '@components/Tag';
 import type { Project } from '@models/project.model';
 import { ProjectStatus } from '@models/project.model';
 import { getProjectBackgroundPath } from '@utils/project';
 import { useLocale, useTranslations } from 'next-intl';
-import Link from 'next/link';
 
 type ProjectCardProps = {
   project: Project;

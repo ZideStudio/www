@@ -1,23 +1,25 @@
+import type { Locale } from '@/i18n/config';
 import { PageHeader } from '@components/PageHeader';
+import { buildPageMetadata } from '@utils/seo';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 import ContactForm from './ContactForm';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Contact us for any questions or suggestions',
-  openGraph: {
-    title: 'Contact',
-    description: 'Contact us for any questions or suggestions',
-    url: `https://zide.fr/contact`,
-    siteName: 'Zide',
-    locale: 'en_US',
-    alternateLocale: ['fr_FR'],
-    type: 'website',
-  },
+type PageProps = {
+  params: Promise<{ locale: string }>;
 };
 
-export default function ContactPage() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo.contact' });
+
+  return buildPageMetadata({ locale: locale as Locale, path: '/contact', title: t('title'), description: t('description') });
+}
+
+export default function ContactPage({ params }: PageProps) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('contact');
 
   return (

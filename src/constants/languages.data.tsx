@@ -4,7 +4,7 @@ import {
   ElectronOriginal,
   GoOriginal,
   JavascriptOriginal,
-  LinuxOriginal,
+  LinuxPlain,
   NextjsOriginal,
   PortainerOriginal,
   PostgresqlOriginal,
@@ -74,7 +74,7 @@ export const LANGUAGES: Language[] = [
   },
   {
     name: 'Linux',
-    logo: <LinuxOriginal />,
+    logo: <LinuxPlain className="fill-text" />,
     url: 'https://www.linux.org',
   },
   {

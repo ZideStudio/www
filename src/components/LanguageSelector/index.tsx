@@ -1,9 +1,10 @@
 'use client';
 
+import { Link, usePathname } from '@/i18n/routing';
 import { useLocale } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { localeFlags, localeLabels, locales, type Locale } from '../../i18n/config';
+import { localeFlags, localeLabels, locales, PREFERRED_LOCALE_COOKIE, type Locale } from '../../i18n/config';
 
 export default function LanguageSelector() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +12,7 @@ export default function LanguageSelector() {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const currentLocale = useLocale() as Locale;
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -51,27 +53,8 @@ export default function LanguageSelector() {
       : { top: buttonRect.bottom + 4, left: buttonRect.right - 120 };
   };
 
-  const handleLocaleChange = (locale: Locale) => {
-    if (locale === currentLocale) {
-      setIsOpen(false);
-      return;
-    }
-
-    // Use native window.location for more reliable navigation in production
-    const currentPath = window.location.pathname;
-    const currentSearch = window.location.search;
-
-    // Remove existing locale prefix if present
-    const basePath = currentPath.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
-
-    // Build new path with always prefix mode
-    const newPath = `/${locale}${basePath}`;
-
-    // Add search params if they exist
-    const fullPath = newPath + currentSearch;
-
-    // Use replace to avoid adding to browser history
-    window.location.replace(fullPath);
+  const rememberLocale = (locale: Locale) => {
+    document.cookie = `${PREFERRED_LOCALE_COOKIE}=${locale}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax`;
     setIsOpen(false);
   };
 
@@ -83,11 +66,15 @@ export default function LanguageSelector() {
         style={getDropdownPosition()}
       >
         {locales.map((locale) => (
-          <button
+          <Link
             key={locale}
+            href={`${pathname}${window.location.search}${window.location.hash}`}
+            locale={locale}
+            hrefLang={locale}
+            replace
             onClick={(e) => {
               e.stopPropagation();
-              handleLocaleChange(locale);
+              rememberLocale(locale);
             }}
             className={`flex w-full items-center space-x-2 px-3 py-2 text-left text-sm transition-colors first:rounded-t-md last:rounded-b-md ${
               locale === currentLocale ? 'bg-activesecondary/20 text-activesecondary' : 'hover:text-activesecondary text-text hover:bg-white/10'
@@ -95,7 +82,7 @@ export default function LanguageSelector() {
           >
             <span className="text-base">{localeFlags[locale]}</span>
             <span className="font-medium">{localeLabels[locale]}</span>
-          </button>
+          </Link>
         ))}
       </div>
     ) : null;

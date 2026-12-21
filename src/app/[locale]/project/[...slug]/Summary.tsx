@@ -1,6 +1,7 @@
 'use client';
 
 import type { Locale } from '@/i18n/config';
+import { Link } from '@/i18n/routing';
 import { AvatarGroup } from '@components/AvatarGroup';
 import { Button } from '@components/Button';
 import type { Project } from '@models/project.model';
@@ -8,7 +9,6 @@ import { ProjectStatus } from '@models/project.model';
 import { getFormattedDate } from '@utils/date';
 import { getDeprecationNote } from '@utils/project';
 import { useLocale, useTranslations } from 'next-intl';
-import Link from 'next/link';
 
 type SummaryProps = {
   project: Project;

@@ -23,14 +23,27 @@ type PageMetadataOptions = {
   title: string;
   description: string;
   image?: string;
+  noIndex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
 };
 
-export const buildPageMetadata = ({ locale, path = '', title, description, image = DEFAULT_OG_IMAGE }: PageMetadataOptions): Metadata => {
+export const buildPageMetadata = ({
+  locale,
+  path = '',
+  title,
+  description,
+  image = DEFAULT_OG_IMAGE,
+  noIndex,
+  publishedTime,
+  modifiedTime,
+}: PageMetadataOptions): Metadata => {
   const url = getLocalizedUrl(locale, path);
 
   return {
     title,
     description,
+    robots: noIndex ? { index: false, follow: true } : undefined,
     alternates: {
       canonical: url,
       languages: getLanguageAlternates(path),
@@ -43,7 +56,7 @@ export const buildPageMetadata = ({ locale, path = '', title, description, image
       images: [{ url: image, alt: title }],
       locale: OPEN_GRAPH_LOCALES[locale],
       alternateLocale: locales.filter((other) => other !== locale).map((other) => OPEN_GRAPH_LOCALES[other]),
-      type: 'website',
+      ...(publishedTime ? { type: 'article', publishedTime: publishedTime.toISOString(), modifiedTime: modifiedTime?.toISOString() } : { type: 'website' }),
     },
     twitter: {
       card: 'summary_large_image',

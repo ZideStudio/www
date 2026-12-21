@@ -1,11 +1,11 @@
 'use client';
 
+import { Link } from '@/i18n/routing';
 import { Button } from '@components/Button';
 import { Title } from '@components/Title';
 import { DISCORD_URL } from '@constants/discord';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 
 export const Footer = () => {
   const t = useTranslations('footer');

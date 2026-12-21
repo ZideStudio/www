@@ -1,14 +1,31 @@
-'use client';
-
+import type { Locale } from '@/i18n/config';
 import { Title } from '@components/Title';
+import { buildPageMetadata } from '@utils/seo';
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 
-export default function PrivacyPolicy() {
+type PageProps = {
+  params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo.privacyPolicy' });
+
+  return buildPageMetadata({ locale: locale as Locale, path: '/privacy-policy', title: t('title'), description: t('description') });
+}
+
+export default function PrivacyPolicy({ params }: PageProps) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('privacyPolicy');
 
   return (
     <main className="text-text container mx-auto px-4 pt-8">
-      <Title className="mb-8 text-center text-4xl">{t('title')}</Title>
+      <Title as="h1" className="mb-8 text-center text-4xl">
+        {t('title')}
+      </Title>
 
       <div className="prose prose-invert mx-auto max-w-4xl">
         <section className="my-8">

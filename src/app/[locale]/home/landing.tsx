@@ -95,7 +95,7 @@ export const Landing = () => {
                 />
               </motion.div>
             </motion.div>
-            <h1 className="sr-only">Zide</h1>
+            <h1 className="sr-only">{t('heading')}</h1>
 
             <motion.h2
               className="text-activeprimary px-2 text-center text-xl font-bold shadow-black drop-shadow-lg sm:text-2xl md:px-20"

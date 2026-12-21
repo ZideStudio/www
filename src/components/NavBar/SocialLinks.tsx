@@ -1,5 +1,5 @@
+import { Link } from '@/i18n/routing';
 import { DISCORD_URL } from '@constants/discord';
-import Link from 'next/link';
 
 interface SocialLinksProps {
   className?: string;

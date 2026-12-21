@@ -81,7 +81,8 @@
           "description": "Tous nos projets, à filtrer par statut, type ou public visé."
         }
       }
-    }
+    },
+    "heading": "Zide Studio : des applications open-source pour les développeurs et le grand public"
   },
   "about": {
     "banner": {
@@ -134,7 +135,7 @@
     "install": "Installer",
     "open-website": "Ouvrir le Site Web",
     "view-source": "Ouvrir le Code Source",
-    "back": "Back to projects",
+    "back": "Retour aux projets",
     "banner": {
       "title": "Nos projets",
       "description": "Découvrez les projets que nous avons réalisés et ceux sur lesquels nous travaillons actuellement."
@@ -331,7 +332,7 @@
   },
   "seo": {
     "home": {
-      "title": "Zide",
+      "title": "Zide — Des applications open-source pour gagner en efficacité",
       "description": "Simplicité digitale, efficacité totale. Nous développons des applications open-source pour vous aider à gagner en efficacité."
     },
     "about": {
@@ -341,6 +342,27 @@
     "team": {
       "title": "Notre équipe",
       "description": "Rencontrez les développeurs derrière Zide : des bénévoles passionnés de programmation qui construisent des projets open-source ensemble."
+    },
+    "projects": {
+      "title": "Projets",
+      "description": "Découvrez les projets open-source de Zide : sites web, logiciels, outils en ligne de commande, extensions et jeux vidéo."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Une question, une suggestion ou un projet en tête ? Contactez l'équipe Zide."
+    },
+    "privacyPolicy": {
+      "title": "Politique de confidentialité",
+      "description": "Comment Zide traite vos données : cookies, publicité et droits."
+    },
+    "termsOfService": {
+      "title": "Conditions d'utilisation",
+      "description": "Les conditions qui s'appliquent à l'utilisation du site Zide et de ses services."
     }
+  },
+  "notFound": {
+    "page": "Désolé, cette page n'existe pas.",
+    "project": "Désolé, nous ne trouvons pas le projet que vous cherchez.",
+    "back_home": "Retour à l'accueil"
   }
 }

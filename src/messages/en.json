@@ -81,7 +81,8 @@
           "description": "All of our projects, filterable by status, type or audience."
         }
       }
-    }
+    },
+    "heading": "Zide Studio: open-source applications for developers and everyone"
   },
   "about": {
     "banner": {
@@ -331,7 +332,7 @@
   },
   "seo": {
     "home": {
-      "title": "Zide",
+      "title": "Zide — Open-source apps to boost your efficiency",
       "description": "Digital simplicity, greater efficiency. We develop open-source applications to help you improve your efficiency."
     },
     "about": {
@@ -341,6 +342,27 @@
     "team": {
       "title": "Our Team",
       "description": "Meet the developers behind Zide: volunteers passionate about programming who build open-source projects together."
+    },
+    "projects": {
+      "title": "Projects",
+      "description": "Discover the open-source projects built by Zide: websites, software, command-line tools, extensions and video games."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "A question, a suggestion or a project in mind? Get in touch with the Zide team."
+    },
+    "privacyPolicy": {
+      "title": "Privacy Policy",
+      "description": "How Zide handles your data: cookies, advertising and your rights."
+    },
+    "termsOfService": {
+      "title": "Terms of Service",
+      "description": "The terms that apply when you use the Zide website and its services."
     }
+  },
+  "notFound": {
+    "page": "Sorry, this page doesn't exist.",
+    "project": "Sorry, we couldn't find the project you were looking for.",
+    "back_home": "Back to home"
   }
 }

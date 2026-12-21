@@ -1,5 +1,5 @@
+import { Link } from '@/i18n/routing';
 import type { Language } from '@models/language.model';
-import Link from 'next/link';
 
 type LanguageChipProps = {
   language: Language;

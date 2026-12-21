@@ -16,14 +16,22 @@ services:
       - 'traefik.docker.network=zide-traefik-n'
       - 'traefik.http.services.${PROJECT_NAME}.loadbalancer.server.port=3000'
 
+      - 'traefik.http.middlewares.${PROJECT_NAME}-https-redirect.redirectscheme.scheme=https'
+      - 'traefik.http.middlewares.${PROJECT_NAME}-https-redirect.redirectscheme.permanent=true'
+      - 'traefik.http.middlewares.${PROJECT_NAME}-apex-redirect.redirectregex.regex=^https?://www\.(.*)'
+      - 'traefik.http.middlewares.${PROJECT_NAME}-apex-redirect.redirectregex.replacement=https://$${1}'
+      - 'traefik.http.middlewares.${PROJECT_NAME}-apex-redirect.redirectregex.permanent=true'
+
       - 'traefik.http.routers.${PROJECT_NAME}-https.rule=Host(`${ENVIRONMENT_URL}`) || Host(`www.${ENVIRONMENT_URL}`)'
       - 'traefik.http.routers.${PROJECT_NAME}-https.entrypoints=websecure'
       - 'traefik.http.routers.${PROJECT_NAME}-https.tls.certresolver=zideresolver'
       - 'traefik.http.routers.${PROJECT_NAME}-https.service=${PROJECT_NAME}'
+      - 'traefik.http.routers.${PROJECT_NAME}-https.middlewares=${PROJECT_NAME}-apex-redirect'
 
       - 'traefik.http.routers.${PROJECT_NAME}-http.rule=Host(`${ENVIRONMENT_URL}`) || Host(`www.${ENVIRONMENT_URL}`)'
       - 'traefik.http.routers.${PROJECT_NAME}-http.entrypoints=web'
       - 'traefik.http.routers.${PROJECT_NAME}-http.service=${PROJECT_NAME}'
+      - 'traefik.http.routers.${PROJECT_NAME}-http.middlewares=${PROJECT_NAME}-apex-redirect,${PROJECT_NAME}-https-redirect'
 
       - 'io.portainer.accesscontrol.teams=zide'
     environment:

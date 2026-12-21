@@ -1,25 +1,31 @@
+import type { Locale } from '@/i18n/config';
 import { PageHeader } from '@components/PageHeader';
-import { SITE_URL } from '@utils/seo';
+import { buildPageMetadata, SITE_URL } from '@utils/seo';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 import { Projects } from './client';
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description: 'List of projects developed by our team',
-  openGraph: {
-    title: 'Projects',
-    description: 'List of projects developed by our team',
-    url: `https://zide.fr/projects`,
-    siteName: 'Zide',
-    images: [{ url: `${SITE_URL}/assets/og/projects.png`, alt: 'Projects' }],
-    locale: 'en_US',
-    alternateLocale: ['fr_FR'],
-    type: 'website',
-  },
+type PageProps = {
+  params: Promise<{ locale: string }>;
 };
 
-export default function Page() {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'seo.projects' });
+
+  return buildPageMetadata({
+    locale: locale as Locale,
+    path: '/projects',
+    title: t('title'),
+    description: t('description'),
+    image: `${SITE_URL}/assets/og/projects.png`,
+  });
+}
+
+export default function Page({ params }: PageProps) {
+  setRequestLocale(use(params).locale);
   const t = useTranslations('projects');
 
   return (

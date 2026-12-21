@@ -14,6 +14,9 @@ services:
       - 'traefik.docker.network=zide-traefik-n'
       - 'traefik.http.services.${PROJECT_NAME}.loadbalancer.server.port=3000'
 
+      - 'traefik.http.middlewares.${PROJECT_NAME}-https-redirect.redirectscheme.scheme=https'
+      - 'traefik.http.middlewares.${PROJECT_NAME}-https-redirect.redirectscheme.permanent=true'
+
       - 'traefik.http.routers.${PROJECT_NAME}-https.rule=Host(`${ENVIRONMENT_URL}`)'
       - 'traefik.http.routers.${PROJECT_NAME}-https.entrypoints=websecure'
       - 'traefik.http.routers.${PROJECT_NAME}-https.tls.certresolver=zideresolver'
@@ -23,7 +26,7 @@ services:
       - 'traefik.http.routers.${PROJECT_NAME}-http.rule=Host(`${ENVIRONMENT_URL}`)'
       - 'traefik.http.routers.${PROJECT_NAME}-http.entrypoints=web'
       - 'traefik.http.routers.${PROJECT_NAME}-http.service=${PROJECT_NAME}'
-      - 'traefik.http.routers.${PROJECT_NAME}-http.middlewares=stg-whitelist@docker'
+      - 'traefik.http.routers.${PROJECT_NAME}-http.middlewares=${PROJECT_NAME}-https-redirect,stg-whitelist@docker'
 
       - 'io.portainer.accesscontrol.teams=zide'
     networks:

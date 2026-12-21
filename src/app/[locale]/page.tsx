@@ -1,8 +1,11 @@
 import type { Locale } from '@/i18n/config';
+import { JsonLd } from '@components/JsonLd';
 import { HOME_CONTENT_ID } from '@constants/home';
 import { buildPageMetadata } from '@utils/seo';
+import { getHomeStructuredData } from '@utils/structuredData';
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { use } from 'react';
 import { HomeAbout } from './home/about';
 import { Banner } from './home/banner';
 import { HomeExplore } from './home/explore';
@@ -21,9 +24,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildPageMetadata({ locale: locale as Locale, path: '', title: t('title'), description: t('description') });
 }
 
-export default function Page() {
+export default function Page({ params }: PageProps) {
+  setRequestLocale(use(params).locale);
+
   return (
     <div className="home-snap">
+      <JsonLd data={getHomeStructuredData()} />
       <Landing />
 
       <div id={HOME_CONTENT_ID} className="bg-primary relative snap-start -scroll-mt-9 scroll-mb-[500vh] sm:-scroll-mt-12 md:-scroll-mt-16">

@@ -1,7 +1,7 @@
+import { Link } from '@/i18n/routing';
 import { DISCORD_URL } from '@constants/discord';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import Link from 'next/link';
 
 type DiscordBannerProps = {
   description: string;

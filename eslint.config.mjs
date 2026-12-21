@@ -185,6 +185,20 @@ export default defineConfig([
 
       'no-with': 'error',
       'no-var': 'error',
+
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'next/link', message: 'Use Link from @/i18n/routing to keep the locale prefix.' },
+            {
+              name: 'next/navigation',
+              importNames: ['redirect', 'useRouter', 'usePathname'],
+              message: 'Use the @/i18n/routing equivalent to keep the locale prefix.',
+            },
+          ],
+        },
+      ],
     },
   },
 ]);

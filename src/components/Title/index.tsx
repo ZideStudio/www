@@ -3,7 +3,7 @@ type TitleProps = {
   id?: string;
   className?: string;
   /** Element to render, so the title can be a real heading where the page outline needs one. */
-  as?: 'p' | 'h2' | 'h3';
+  as?: 'p' | 'h1' | 'h2' | 'h3';
 };
 
 export const Title = ({ children, id, className, as: Component = 'p' }: TitleProps) => (
