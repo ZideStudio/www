@@ -12,7 +12,7 @@ import { useId } from 'react';
 const MAX_ROLES = 3;
 const MAX_PROJECTS = 3;
 
-export type TeamCardProject = Pick<Project, 'slug' | 'title' | 'mainColor'>;
+export type TeamCardProject = Pick<Project, 'slug' | 'title' | 'mainColor' | 'hasLightMainColor'>;
 
 type TeamCardProps = {
   feedback: MemberFeedback;
@@ -22,7 +22,7 @@ type TeamCardProps = {
 const ProjectTag = ({ project }: { project: TeamCardProject }) => (
   <Link
     href={`/project/${project.slug}`}
-    className="text-text w-max max-w-full cursor-pointer rounded-xl bg-(color:--project-color) px-2 py-0.5 text-xs font-semibold transition-colors hover:bg-white hover:text-(color:--project-color)"
+    className={`w-max max-w-full cursor-pointer rounded-xl bg-(color:--project-color) px-2 py-0.5 text-xs font-semibold transition-colors ${project.hasLightMainColor ? 'text-primary hover:bg-primary hover:text-(color:--project-color)' : 'text-text hover:bg-white hover:text-(color:--project-color)'}`}
     style={{ '--project-color': project.mainColor } as React.CSSProperties}
   >
     {project.title}

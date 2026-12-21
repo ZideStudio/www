@@ -4,6 +4,8 @@ export type Project = {
   title: string;
   slug: string;
   mainColor: string;
+  /** Set when `mainColor` is light, so that text displayed on top of it is dark. */
+  hasLightMainColor?: boolean;
   pages: ProjectPage[];
   descriptionEn: string;
   descriptionFr: string;

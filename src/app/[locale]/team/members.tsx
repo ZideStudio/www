@@ -22,7 +22,9 @@ export const Members = () => {
           <TeamCard
             key={feedback.member.id}
             feedback={feedback}
-            projects={projectService.getByMemberId(feedback.member.id).map(({ slug, title, mainColor }) => ({ slug, title, mainColor }))}
+            projects={projectService
+              .getByMemberId(feedback.member.id)
+              .map(({ slug, title, mainColor, hasLightMainColor }) => ({ slug, title, mainColor, hasLightMainColor }))}
           />
         ))}
 

@@ -6,6 +6,7 @@ export const gruvaltProject: Project = {
   title: 'Gruvalt',
   slug: 'gruvalt',
   mainColor: '#FFFFFF',
+  hasLightMainColor: true,
   descriptionEn: 'An incremental video game: mine nuggets in an underground prison and get rich enough to return to the surface.',
   descriptionFr: 'Un jeu vidéo incrémental : minez des pépites dans une prison souterraine et devenez assez riche pour remonter à la surface.',
   releaseDate: {
