@@ -12,7 +12,7 @@ export const gruvaltProject: Project = {
   releaseDate: {
     planned: new Date('2027-12-31'),
     plannedYearOnly: true,
-    articlePublished: new Date('2026-12-13'),
+    articlePublished: new Date('2027-01-01'),
   },
   labels: ['Video Game', 'Incremental', 'Mining'],
   featuresEn: ['Incremental mining', 'Tool upgrades', 'Bosses and trials', 'A climb back to the surface'],

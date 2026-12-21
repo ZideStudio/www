@@ -8,7 +8,7 @@ export const cryptiPicsProject: Project = {
   mainColor: '#3A74B9',
   descriptionEn: 'A website for sharing information securely and anonymously. Features secure pastebin, cryptography tool and steganography.',
   descriptionFr:
-    'Un site web pour partager des informations de manière sécurisée et anonyme. Propose un pastebin sécurisé, un outil de chiffrement sur les images et un outil de stéganographie sur les images.',
+    'Un site web pour partager des informations de manière sécurisée et anonyme : pastebin sécurisé, chiffrement et stéganographie sur les images.',
   releaseDate: {
     articlePublished: new Date('2025-03-16'),
     articleUpdated: new Date('2025-11-21'),

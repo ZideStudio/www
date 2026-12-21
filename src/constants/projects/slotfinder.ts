@@ -10,8 +10,8 @@ export const slotFinderProject: Project = {
   descriptionFr: 'Fini les discussions interminables pour trouver une date: laissez-nous vous proposer les meilleurs créneaux communs.',
   releaseDate: {
     planned: new Date('2027-12-01'),
-    articlePublished: new Date('2025-11-18'),
-    articleUpdated: new Date('2025-10-18'),
+    articlePublished: new Date('2025-10-18'),
+    articleUpdated: new Date('2025-11-18'),
   },
   labels: ['Website', 'Event Planner', 'Time Management'],
   featuresEn: ['Optimal time slot suggestions', 'Email notifications', 'Real-time updates', 'Per-event customization'],
@@ -71,9 +71,9 @@ export const slotFinderProject: Project = {
         {
           type: 'paragraph',
           contentEn:
-            'For more information on the features and usage of Slot Finder, please visit the <a href="/project/slotfinder/features" class="text-blue-500 underline">Features tab</a>.',
+            'For more information on the features and usage of Slot Finder, please visit the <a href="/en/project/slotfinder/features" class="text-blue-500 underline">Features tab</a>.',
           contentFr:
-            'Pour en savoir plus sur les fonctionnalités et l\'utilisation de Slot Finder, <a href="/project/slotfinder/features" class="text-blue-500 underline">rendez-vous dans l\'onglet Fonctionnalités</a>.',
+            'Pour en savoir plus sur les fonctionnalités et l\'utilisation de Slot Finder, <a href="/fr/project/slotfinder/features" class="text-blue-500 underline">rendez-vous dans l\'onglet Fonctionnalités</a>.',
         },
       ],
     },

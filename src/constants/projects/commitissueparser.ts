@@ -10,9 +10,9 @@ export const commitIssueParserProject: Project = {
   slug: 'commit-issue-parser',
   mainColor: '#FF6463',
   descriptionEn:
-    'This Raycast extension allows you to parse your issue urls (such as Jira, GitHub and GitLab) to provide you with a commit name and description that you can use with Git!',
+    'This Raycast extension parses your issue urls (Jira, GitHub, GitLab) to provide you with a commit name and description that you can use with Git!',
   descriptionFr:
-    'Cette extension Raycast vous permet de parser vos URL de tickets (comme Jira, GitHub et GitLab) pour vous fournir un nom de commit et une description que vous pouvez utiliser avec Git!',
+    'Cette extension Raycast parse vos URL de tickets (Jira, GitHub, GitLab) pour vous fournir un nom de commit et une description à utiliser avec Git!',
   releaseDate: {
     date: new Date('2025-08-05'),
     articlePublished: new Date('2025-08-09'),
