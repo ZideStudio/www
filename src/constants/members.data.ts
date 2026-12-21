@@ -39,8 +39,7 @@ export const MEMBERS: Member[] = [
     name: 'Rémi BROCART',
     gender: MemberGender.MALE,
     roles: [MemberRole.COMMUNICATION_DESIGNER],
-    pictureUrl:
-      'https://media.licdn.com/dms/image/v2/D4E03AQFQQA6-pmu2fg/profile-displayphoto-crop_800_800/B4EZ7AK_cJKoAI-/0/1781340569010?e=1794441600&v=beta&t=P7eoMfGGi4HH8UojeFH9GmqI5Pb3MWpu8kkPaY2YZnc',
+    pictureUrl: '/assets/members/remi-brocart.png',
     socialUrl: 'https://www.linkedin.com/in/remibrocart',
   },
 ];
