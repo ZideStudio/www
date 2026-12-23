@@ -37,7 +37,7 @@ export const Select = ({ options, value, setOption }: SelectProps) => {
       <button
         id="select-button"
         type="button"
-        className="bg-primary outline-text/10 focus:outline-activeprimary grid w-44 cursor-default grid-cols-1 rounded-md py-1.5 pr-2 pl-3 text-left outline-1 -outline-offset-1 focus:outline-2 focus:-outline-offset-2 sm:text-sm/6"
+        className="bg-primary outline-text/10 focus:outline-activeprimary grid w-full cursor-default grid-cols-1 rounded-md border border-transparent py-2.5 pr-2 pl-3 text-left text-sm/5 outline-1 -outline-offset-1 focus:outline-2 focus:-outline-offset-2"
         aria-haspopup="listbox"
         aria-expanded="true"
         aria-labelledby="listbox-label"

@@ -107,14 +107,18 @@ export const ProjectFilters = ({ filters, setFiltersAction }: ProjectFiltersProp
   ];
 
   return (
-    <div className="border-text/10 my-5 flex flex-col justify-between space-y-5 rounded border p-3 xl:flex-row xl:space-y-0">
-      <Input placeholder={t('filters.search')} icon="search" className="w-full xl:w-1/3" value={filters.name} onChange={(name) => setFiltersAction({ name })} />
-      <div className="flex flex-col items-center space-y-2 align-middle lg:flex-row lg:justify-center lg:space-y-0 lg:space-x-3">
-        <Select options={targetOptions} value={filters.target} setOption={(target) => setFiltersAction({ target })} />
-        <Select options={statusOptions} value={filters.status} setOption={(status) => setFiltersAction({ status })} />
-        <Select options={typeOptions} value={filters.type} setOption={(type) => setFiltersAction({ type })} />
-        <Select options={sortOptions} value={filters.sort} setOption={(sort) => setFiltersAction({ sort })} />
-      </div>
+    <div className="my-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1fr_repeat(4,11rem)]">
+      <Input
+        placeholder={t('filters.search')}
+        icon="search"
+        className="sm:col-span-2 lg:col-span-4 xl:col-span-1"
+        value={filters.name}
+        onChange={(name) => setFiltersAction({ name })}
+      />
+      <Select options={targetOptions} value={filters.target} setOption={(target) => setFiltersAction({ target })} />
+      <Select options={statusOptions} value={filters.status} setOption={(status) => setFiltersAction({ status })} />
+      <Select options={typeOptions} value={filters.type} setOption={(type) => setFiltersAction({ type })} />
+      <Select options={sortOptions} value={filters.sort} setOption={(sort) => setFiltersAction({ sort })} />
     </div>
   );
 };
