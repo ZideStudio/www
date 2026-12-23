@@ -24,6 +24,7 @@ type PageMetadataOptions = {
   description: string;
   image?: string;
   noIndex?: boolean;
+  absoluteTitle?: boolean;
   publishedTime?: Date;
   modifiedTime?: Date;
 };
@@ -35,13 +36,14 @@ export const buildPageMetadata = ({
   description,
   image = DEFAULT_OG_IMAGE,
   noIndex,
+  absoluteTitle,
   publishedTime,
   modifiedTime,
 }: PageMetadataOptions): Metadata => {
   const url = getLocalizedUrl(locale, path);
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     robots: noIndex ? { index: false, follow: true } : undefined,
     alternates: {
@@ -60,6 +62,7 @@ export const buildPageMetadata = ({
     },
     twitter: {
       card: 'summary_large_image',
+      site: '@ZideStudio',
       title,
       description,
       images: [image],

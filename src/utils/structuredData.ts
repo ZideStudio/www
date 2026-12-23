@@ -1,8 +1,10 @@
 import type { Locale } from '@/i18n/config';
 import { locales } from '@/i18n/config';
 import { DISCORD_URL } from '@constants/discord';
-import type { Project, ProjectType } from '@models/project.model';
-import { getProjectBackgroundPath } from '@utils/project';
+import { PROJECTS } from '@constants/projects.data';
+import type { Project } from '@models/project.model';
+import { ProjectTarget, ProjectType } from '@models/project.model';
+import { getProjectBackgroundPath, isProjectIndexable } from '@utils/project';
 import { getLocalizedUrl, SITE_URL } from '@utils/seo';
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -14,6 +16,18 @@ const SCHEMA_TYPES: Record<ProjectType, string> = {
   EXTENSION: 'SoftwareApplication',
   VIDEO_GAME: 'VideoGame',
 };
+
+type Breadcrumb = { name: string; path: string };
+
+const getBreadcrumbList = (locale: Locale, breadcrumbs: Breadcrumb[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: getLocalizedUrl(locale, path),
+  })),
+});
 
 const organization = {
   '@type': 'Organization',
@@ -30,7 +44,44 @@ export const getHomeStructuredData = () => ({
   '@graph': [organization, { '@type': 'WebSite', name: 'Zide', url: SITE_URL, inLanguage: locales, publisher: { '@id': ORGANIZATION_ID } }],
 });
 
-export const getProjectStructuredData = (project: Project, locale: Locale, breadcrumbs: Array<{ name: string; path: string }>) => ({
+type PageStructuredDataOptions = {
+  type: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  path: string;
+  name: string;
+  description: string;
+};
+
+export const getPageStructuredData = (locale: Locale, { type, path, name, description }: PageStructuredDataOptions, mainEntity?: object) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': type,
+      name,
+      description,
+      url: getLocalizedUrl(locale, path),
+      inLanguage: locale,
+      isPartOf: { '@type': 'WebSite', url: SITE_URL },
+      publisher: { '@id': ORGANIZATION_ID },
+      mainEntity,
+    },
+    getBreadcrumbList(locale, [
+      { name: 'Zide', path: '' },
+      { name, path },
+    ]),
+  ],
+});
+
+export const getProjectListStructuredData = (locale: Locale) => ({
+  '@type': 'ItemList',
+  itemListElement: PROJECTS.filter(isProjectIndexable).map(({ slug, title }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: title,
+    url: getLocalizedUrl(locale, `/project/${slug}`),
+  })),
+});
+
+export const getProjectStructuredData = (project: Project, locale: Locale, breadcrumbs: Breadcrumb[]) => ({
   '@context': 'https://schema.org',
   '@graph': [
     organization,
@@ -41,18 +92,18 @@ export const getProjectStructuredData = (project: Project, locale: Locale, bread
       url: getLocalizedUrl(locale, `/project/${project.slug}`),
       image: `${SITE_URL}${getProjectBackgroundPath(project.slug)}`,
       inLanguage: locale,
+      ...(project.type !== ProjectType.VIDEO_GAME && {
+        applicationCategory: project.target === ProjectTarget.DEVELOPERS ? 'DeveloperApplication' : 'UtilitiesApplication',
+        operatingSystem: project.type === ProjectType.WEBSITE ? 'Web' : 'Any',
+      }),
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
+      author: project.authors.map(({ name, socialUrl }) => ({ '@type': 'Person', name, sameAs: socialUrl })),
+      sameAs: [project.link?.github, project.link?.website].filter(Boolean),
       datePublished: project.releaseDate.articlePublished.toISOString(),
       dateModified: project.releaseDate.articleUpdated?.toISOString(),
       publisher: { '@id': ORGANIZATION_ID },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: breadcrumbs.map(({ name, path }, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name,
-        item: getLocalizedUrl(locale, path),
-      })),
-    },
+    getBreadcrumbList(locale, breadcrumbs),
   ],
 });

@@ -7,17 +7,17 @@ import type { MetadataRoute } from 'next';
 
 type SitemapPage = {
   path: string;
-  lastModified: string;
+  lastModified?: string;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>;
   priority: number;
 };
 
 const PAGES: SitemapPage[] = [
-  { path: '', lastModified: '2026-12-13', changeFrequency: 'monthly', priority: 1 },
-  { path: '/about', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/team', lastModified: '2026-10-19', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/projects', lastModified: '2026-12-13', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/contact', lastModified: '2025-11-21', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '', changeFrequency: 'monthly', priority: 1 },
+  { path: '/about', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/team', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/projects', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/contact', changeFrequency: 'monthly', priority: 0.9 },
   ...PROJECTS.filter(isProjectIndexable).flatMap((project) =>
     [
       '',

@@ -7,7 +7,7 @@ import { tailwindColors } from '@constants/tailwindColors';
 import type { Project } from '@models/project.model';
 import { ProjectStatus } from '@models/project.model';
 import { getReadableColorOnDark } from '@utils/color';
-import { getProjectBackgroundPath, getProjectPageIds, isProjectIndexable } from '@utils/project';
+import { getProjectBackgroundPath, getProjectPageIds, getProjectShareImagePath, isProjectIndexable } from '@utils/project';
 import { buildPageMetadata, SITE_URL } from '@utils/seo';
 import { getProjectStructuredData } from '@utils/structuredData';
 import type { Metadata } from 'next';
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     path: subPage ? `/project/${project.slug}/${slug[1]}` : `/project/${project.slug}`,
     title: subPage ? `${project.title} — ${(locale === 'fr' && subPage.titleFr) || subPage.titleEn}` : project.title,
     description: locale === 'fr' ? project.descriptionFr : project.descriptionEn,
-    image: `${SITE_URL}${getProjectBackgroundPath(project.slug)}`,
+    image: `${SITE_URL}${getProjectShareImagePath(project.slug)}`,
     noIndex: !isProjectIndexable(project),
     publishedTime: project.releaseDate.articlePublished,
     modifiedTime: project.releaseDate.articleUpdated,

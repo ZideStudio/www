@@ -58,6 +58,8 @@ export const getProjectAssetPath = (slug: string, file: string) => `/assets/proj
 
 export const getProjectBackgroundPath = (slug: string) => getProjectAssetPath(slug, 'background.png');
 
+export const getProjectShareImagePath = (slug: string) => getProjectAssetPath(slug, 'og.jpg');
+
 export const getProjectPageIds = (project: Project) => project.pages.flatMap(({ titleEn }) => (titleEn ? [createSlug(titleEn)] : []));
 
 export const isProjectIndexable = (project: Project) => project.status !== ProjectStatus.DEPRECATED && !project.noIndex;

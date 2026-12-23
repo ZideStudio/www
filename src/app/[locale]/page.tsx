@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'seo.home' });
 
-  return buildPageMetadata({ locale: locale as Locale, path: '', title: t('title'), description: t('description') });
+  return buildPageMetadata({ locale: locale as Locale, path: '', title: t('title'), description: t('description'), absoluteTitle: true });
 }
 
 export default function Page({ params }: PageProps) {
