@@ -39,9 +39,12 @@ const organization = {
   sameAs: ['https://github.com/ZideStudio', DISCORD_URL, 'https://www.linkedin.com/company/zidefr', 'https://x.com/ZideStudio'],
 };
 
-export const getHomeStructuredData = () => ({
+export const getHomeStructuredData = (description: string) => ({
   '@context': 'https://schema.org',
-  '@graph': [organization, { '@type': 'WebSite', name: 'Zide', url: SITE_URL, inLanguage: locales, publisher: { '@id': ORGANIZATION_ID } }],
+  '@graph': [
+    { ...organization, description },
+    { '@type': 'WebSite', name: 'Zide', url: SITE_URL, inLanguage: locales, publisher: { '@id': ORGANIZATION_ID } },
+  ],
 });
 
 type PageStructuredDataOptions = {

@@ -1,6 +1,6 @@
 # 🌐 Zide Website
 
-**Zide** is a website that showcases what we do as a collective. Our goal is to offer tools that are digitally simple, helping users work more efficiently. The site highlights the projects we’ve created and the ones we’re currently working on!
+**Zide** is a website that showcases what we do as a collective. Our goal is to build useful, simple and open-source applications, made by volunteer developers. The site highlights the projects we’ve created and the ones we’re currently working on!
 
 ## Tech Features
 

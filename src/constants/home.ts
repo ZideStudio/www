@@ -1,11 +1,11 @@
 export const HOME_CONTENT_ID = 'home-content';
 
-export const HOME_BANNER_WORDS = ['website', 'application', 'video_game', 'free_time', 'volunteers', 'simplicity', 'efficiency'] as const;
+export const HOME_BANNER_WORDS = ['website', 'application', 'video_game', 'free_time', 'volunteers', 'simplicity', 'useful'] as const;
 
 export const HOME_ABOUT_POINTS = [
   { key: 'volunteers', icon: 'users' },
   { key: 'free_time', icon: 'clock' },
-  { key: 'useful', icon: 'bolt' },
+  { key: 'useful', icon: 'verified' },
   { key: 'language', icon: 'language' },
 ] as const;
 

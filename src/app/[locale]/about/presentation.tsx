@@ -1,5 +1,6 @@
 import { Tag } from '@components/Tag';
 import { Title } from '@components/Title';
+import { MEMBERS } from '@constants/members.data';
 import { useTranslations } from 'next-intl';
 
 export const Presentation = () => {
@@ -22,7 +23,7 @@ export const Presentation = () => {
         </div>
         <div className="flex flex-col space-y-5">
           <h2 className="text-text">{t('zide')}</h2>
-          <p className="text-text">{t('team')}</p>
+          <p className="text-text">{t('team', { count: MEMBERS.length })}</p>
           <p className="text-text">{t('product')}</p>
           <p className="border-text/10 bg-secondary text-text/75 flex items-start gap-3 rounded-xl border p-4 text-sm">
             <i className="pi pi-language text-activesecondary mt-0.5 shrink-0 text-lg" />

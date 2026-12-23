@@ -3,7 +3,7 @@
     "title": "Welcome to",
     "slogan": "Digital simplicity, greater efficiency",
     "new_year": "Happy new year {year}!",
-    "description": "Our volunteer team develops open-source applications that make life easier. Wanna join us?",
+    "description": "Our volunteer team develops useful, simple and carefully made open-source applications.",
     "tag": "Passionate developers",
     "scroll_down": "Scroll down",
     "discord": "Join on Discord",
@@ -25,17 +25,17 @@
       "free_time": "free time",
       "volunteers": "volunteers",
       "simplicity": "simplicity",
-      "efficiency": "efficiency"
+      "useful": "useful"
     },
     "about": {
       "tag": "The collective",
       "title": "What is Zide?",
       "logo_alt": "Zide logo",
-      "description": "Zide is a collective of volunteers building useful products, designed to save you time and boost your everyday productivity.",
+      "description": "Zide is a collective of volunteers building useful, free and open-source applications in their spare time.",
       "points": {
         "volunteers": {
           "title": "Open to everyone",
-          "description": "Developers or not, anyone who wants to help create products is welcome."
+          "description": "Developers or not, the collective will soon be open to anyone who wants to help create products."
         },
         "free_time": {
           "title": "On our free time",
@@ -43,7 +43,7 @@
         },
         "useful": {
           "title": "Useful products",
-          "description": "Simple tools that save you time and make you more productive."
+          "description": "Simple, carefully made tools designed to genuinely serve the people who use them."
         },
         "language": {
           "title": "In French, for now",
@@ -83,18 +83,18 @@
         }
       }
     },
-    "heading": "Zide Studio: open-source applications for developers and everyone"
+    "heading": "Zide Studio: useful open-source applications built by volunteer developers"
   },
   "about": {
     "banner": {
       "title": "About Us",
-      "description": "Discover the collective behind Zide: passionate developers building tools that make a difference for developers and the general public alike."
+      "description": "Discover the collective behind Zide: volunteer developers building useful applications, for developers and the general public alike."
     },
     "presentation": {
       "tag": "About Us",
-      "zide": "Zide is a collective of volunteers building useful products, designed to save you time and boost your everyday productivity.",
-      "team": "The collective is open to everyone: developers or not, anyone who wants to help create products is welcome. Everyone contributes voluntarily, in their free time and at their own pace. Got a project idea or want to join us? Come and talk to us!",
-      "product": "We build simple, useful tools made with care: websites, software, CLI tools, extensions or video games, with a single goal: making your everyday life easier.",
+      "zide": "Zide is a collective of volunteers building useful, free and open-source applications in their spare time.",
+      "team": "The collective currently has {count, plural, one {# member} other {# members}} and will soon be open to everyone: developers or not, anyone who wants to help create products will be welcome. Everyone contributes voluntarily, in their free time and at their own pace.",
+      "product": "We build simple, useful products made with care: websites, software, CLI tools, extensions or video games.",
       "language": "The team communicates in French for now; we will open up internationally over time."
     },
     "languages": {
@@ -198,7 +198,7 @@
     "collective": {
       "category": "Collective",
       "title": "Zide is a collective of volunteers building useful products for everyone.",
-      "description": "Developers or not, we use our free time to build simple tools that save you time and boost your everyday productivity."
+      "description": "We use our free time to build simple, free and carefully made tools."
     },
     "services": {
       "category": "Services",
@@ -334,12 +334,12 @@
   },
   "seo": {
     "home": {
-      "title": "Zide — Open-source apps to boost your efficiency",
-      "description": "Digital simplicity, greater efficiency. We develop open-source applications to help you improve your efficiency."
+      "title": "Zide — Useful open-source apps by volunteer developers",
+      "description": "Zide is a collective of volunteer developers building useful, free and open-source apps: websites, software, extensions and CLI tools."
     },
     "about": {
       "title": "About Us",
-      "description": "Zide is a collective of passionate developers building innovative tools, whether for fellow developers or for the general public."
+      "description": "Zide is a collective of volunteer developers building useful applications, for fellow developers and the general public alike."
     },
     "team": {
       "title": "Our Team",

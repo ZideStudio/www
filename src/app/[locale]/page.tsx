@@ -4,6 +4,7 @@ import { HOME_CONTENT_ID } from '@constants/home';
 import { buildPageMetadata } from '@utils/seo';
 import { getHomeStructuredData } from '@utils/structuredData';
 import type { Metadata } from 'next';
+import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { use } from 'react';
 import { HomeAbout } from './home/about';
@@ -26,10 +27,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default function Page({ params }: PageProps) {
   setRequestLocale(use(params).locale);
+  const seo = useTranslations('seo.home');
 
   return (
     <div className="home-snap">
-      <JsonLd data={getHomeStructuredData()} />
+      <JsonLd data={getHomeStructuredData(seo('description'))} />
       <Landing />
 
       <div id={HOME_CONTENT_ID} className="bg-primary relative snap-start -scroll-mt-9 scroll-mb-[500vh] sm:-scroll-mt-12 md:-scroll-mt-16">
