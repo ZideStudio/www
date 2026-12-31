@@ -16,7 +16,7 @@ export const ClickableImage = ({ src, alt, onImageClick }: ClickableImageProps) 
         className="cursor-pointer rounded-xl transition-opacity duration-200 hover:opacity-80"
         onClick={() => onImageClick(src, alt)}
       />
-      {alt && <p className="text-text/50 text-sm">{alt}</p>}
+      {alt && <p className="text-text/50 text-center text-sm">{alt}</p>}
     </div>
   );
 };

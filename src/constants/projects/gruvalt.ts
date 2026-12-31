@@ -161,9 +161,33 @@ export const gruvaltProject: Project = {
         {
           type: 'paragraph',
           contentEn:
-            'That is all for the goal of the game! Of course, there is a lot of content we have not mentioned, such as missions, trials, or even bosses! Plenty of things await you, and do not expect to get out of there quickly...',
+            'In this game, you will frequently have to complete a variety of trials. They will help you progress through the game by rewarding you. But be careful, failing one can be... unpleasant!',
           contentFr:
-            'Voilà tout pour le but du jeu ! Bien entendu il y a une multitude de contenu qui n’a pas été mentionné, tels que les missions, les épreuves, ou même les boss ! Plein de choses vous attendent, et n’espérez pas sortir de là rapidement...',
+            'Dans ce jeu, vous serez amené fréquemment à accomplir une diversité d’épreuves. Elles vous permettront d’avancer dans le jeu en vous récompensant. Mais attention, en rater une peut être... désagréable !',
+        },
+        {
+          type: 'paragraph',
+          contentEn: 'Here are two examples of trials you may encounter:',
+          contentFr: 'Voici deux exemples d’épreuves que vous pourrez rencontrer :',
+        },
+        {
+          type: 'image',
+          contentEn: '/assets/projects/gruvalt/trial-flood.webp',
+          altEn: 'Water is rising in the room, climb to safety, but watch out for falling blocks!',
+          altFr: 'L’eau monte dans la salle, montez à l’abri, mais attention aux chutes de blocs !',
+        },
+        {
+          type: 'image',
+          contentEn: '/assets/projects/gruvalt/trial-sort.webp',
+          altEn: 'Sort the nuggets to keep from those to incinerate',
+          altFr: 'Triez les pépites à garder ou celles à incinérer',
+        },
+        {
+          type: 'paragraph',
+          contentEn:
+            'That is all for the goal of the game! Of course, there is a lot of content we have not mentioned, such as missions, the wide variety of trials, bonuses, or even bosses! Plenty of things await you, and do not expect to get out of there quickly...',
+          contentFr:
+            'Voilà tout pour le but du jeu ! Bien entendu il y a une multitude de contenu qui n’a pas été mentionné, tels que les missions, la grande diversité des épreuves, les bonus, ou même les boss ! Plein de choses vous attendent, et n’espérez pas sortir de là rapidement...',
         },
         {
           type: 'paragraph',
